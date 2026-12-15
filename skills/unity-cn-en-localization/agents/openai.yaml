@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 中英文切换接入助手"
+  short_description: "接通图片/文本/序列帧的中英文切换并给出 PlayMode 证据"
+  default_prompt: "使用 $unity-cn-en-localization 检查 Locale、图片配对与 Addressables，按阶段完成表生成、事件绑定、运行时切换与布局补偿，并在中英文下逐节点验证 sprite 路径与截图。"

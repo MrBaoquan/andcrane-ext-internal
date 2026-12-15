@@ -1,0 +1,35 @@
+{
+  "id": "com.himind.skill.unity-cn-en-localization",
+  "name": "Unity 中英文切换接入助手",
+  "author": "马宝全",
+  "categories": [
+    "software-engineering",
+    "content-production"
+  ],
+  "version": "0.1.0",
+  "distribution_targets": [
+    "workbench",
+    "github"
+  ],
+  "scope": "organization",
+  "description": "在 Unity 工程中接入并验证中英文切换：图片、文本、序列帧动画与布局偏移；含 Addressables、GUID 断裂与 Missing Prefab 排查。",
+  "min_agent_version": "0.3.85",
+  "supported_clients": [
+    "codex",
+    "github-copilot",
+    "workbuddy"
+  ],
+  "capabilities": [],
+  "plugin_dependencies": [],
+  "risk_summary": "可能修改工作区内 Unity prefab、场景、本地化表与 Addressables 配置，生成派生切图并运行 PlayMode 验证；禁止提交、推送、上传或读取凭据。",
+  "contents": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "skill.json",
+    "references/pipeline.md",
+    "references/runtime-components.md",
+    "references/pitfalls.md",
+    "references/verification.md"
+  ],
+  "release_notes": "0.1.0：首个版本，沉淀深圳科技馆一笔画项目的中英文切换接入与排障流程。"
+}

@@ -77,6 +77,11 @@
       "type": "skill",
       "id": "com.himind.skill.andx-platform-integration",
       "path": "skills/andx-platform-integration"
+    },
+    {
+      "type": "skill",
+      "id": "com.himind.skill.unity-cn-en-localization",
+      "path": "skills/unity-cn-en-localization"
     }
   ]
 }
