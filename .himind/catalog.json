@@ -4,8 +4,69 @@
   "distribution_id": "mrbaoquan/himind-ext-projects",
   "channel": "stable",
   "catalog_id": "public",
-  "generation": "sync-67fa42b2c9a406e7",
+  "generation": "sync-c413dc2a5a456bf1",
   "plugins": [
+    {
+      "allow_disable": true,
+      "allow_uninstall": true,
+      "artifact_id": "github:plugin/com.himind.andx-custom-page-tools@0.2.1:com.himind.andx-custom-page-tools-0.2.1.hmpkg",
+      "artifact_sha256": "9a931de15050d6a5b16cfeae1647518ba6568d81fb0486f0c06ca246ea1217b6",
+      "assignment": "optional",
+      "author_name": "超级管理员",
+      "capability_ids": [
+        "andx.page.project.inspect",
+        "andx.page.contract.validate",
+        "andx.page.package",
+        "andx.page.test.run",
+        "andx.page.deploy.preview",
+        "andx.page.deploy.activate",
+        "andx.page.qr.export",
+        "andx.page.evidence.pack",
+        "andx.page.device.enrollment",
+        "andx.page.receipt.save",
+        "andx.page.access.directory",
+        "andx.page.exhibit.create",
+        "andx.page.workspace.bind",
+        "andx.page.workspace.resolve"
+      ],
+      "categories": [
+        "software-engineering",
+        "testing-quality"
+      ],
+      "channel": "stable",
+      "dependencies": [],
+      "description": "校验、测试、打包和部署 AndX 定制页静态产物。",
+      "download_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.1/com.himind.andx-custom-page-tools-0.2.1.hmpkg",
+      "file_name": "com.himind.andx-custom-page-tools-0.2.1.hmpkg",
+      "file_size": 5658810,
+      "governance": "optional",
+      "install_mode": "prompt",
+      "managed": false,
+      "management": "user_managed",
+      "min_agent_version": "0.3.94",
+      "name": "AndX 定制页工具",
+      "organization_reason": "",
+      "permissions": [
+        "secret.broker.acquire",
+        "secret.import.structured",
+        "network.credential-import.endpoint"
+      ],
+      "plugin_dependencies": [],
+      "plugin_id": "com.himind.andx-custom-page-tools",
+      "published_at": "2026-12-15T06:37:46Z",
+      "release_notes": "0.2.1：声明 HiMind 托管存储布局，兼容 managed-v1。",
+      "release_tag": "plugin/com.himind.andx-custom-page-tools@0.2.1",
+      "review_status": "published",
+      "sha256": "9a931de15050d6a5b16cfeae1647518ba6568d81fb0486f0c06ca246ea1217b6",
+      "signature": "p7f6/94DMWFYydV4rT/LXpg4OrzO3Po8bL8sd2VERj0NyswZTJmFpB77y6RqegvaeAQx+nTPCeVJOk2zSEJZwtl7uRG8fDf+GRaLDzgBaQVQX0k5jnhb6O8IibUdDwqqwfRlYrO6X1Jvwx+YRZCTjsdI9TKUC/YYzzZ7Z4chUrBUHtDSRgUpsDitVOD37wDYvHp+NZI8Avie6zgdF75R8KN4JF3fcH4rPUFFJ01hy7sDwykuIeCwTGC1mh8db5iiQqHKqe/8cHQdr4g2Tt278UcvrEqtSl/Cpx/Z5ZRlzf3yqo5gm+hvv7nDHR0xQBCnHHJEHyelM463e7x4/4/0s8+yh1kZjGo+74HsJs9IZEG5gIygjquyfoddNO33v13Ic+H7fCQKFjhOpbQ4YXtoc82QsLwD+Zg7MAxf9IxFrkyIKskW0UXEfJuyaBTbWuu/QWKyj4uI6g1bXdxRhXJVrvXIEuzf5iElmsqON5Y/FQlYcvIjpprhfzbbsltMBvlf",
+      "signature_algorithm": "rsa-pss-sha256",
+      "signature_key_id": "himind-production-2026",
+      "source": "github",
+      "source_commit": "794c94f05bf394e220565d086ab2f29783d386c8",
+      "source_tree": "1467b6958839c8ffe070d794a1a275937f5047e8",
+      "version": "0.2.1",
+      "view_count": 0
+    },
     {
       "allow_disable": true,
       "allow_uninstall": true,
@@ -241,52 +302,52 @@
       "channel": "stable",
       "dependencies": [
         {
-          "kind": "plugin",
           "id": "com.himind.andx-custom-page-tools",
-          "required": true,
+          "kind": "plugin",
           "min_version": "0.2.0",
-          "version": "0.2.0",
+          "pinned": true,
+          "required": true,
           "sha256": "2969703357758e0093ce50342b7f010010755b42877bcb040683e626b5a5d8f1",
           "source": {
-            "kind": "github",
+            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.0/com.himind.andx-custom-page-tools-0.2.0.hmpkg",
             "id": "github:MrBaoquan/himind-ext-projects",
-            "repository": "MrBaoquan/himind-ext-projects",
+            "kind": "github",
             "reference": "plugin/com.himind.andx-custom-page-tools@0.2.0",
-            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.0/com.himind.andx-custom-page-tools-0.2.0.hmpkg"
+            "repository": "MrBaoquan/himind-ext-projects"
           },
-          "pinned": true
+          "version": "0.2.0"
         },
         {
-          "kind": "plugin",
           "id": "com.himind.exhibit-development-tools",
-          "required": false,
+          "kind": "plugin",
           "min_version": "0.6.0",
-          "version": "0.6.0",
+          "pinned": false,
+          "required": false,
           "sha256": "",
           "source": {
-            "kind": "",
+            "artifact_url": "",
             "id": "",
-            "repository": "",
+            "kind": "",
             "reference": "",
-            "artifact_url": ""
+            "repository": ""
           },
-          "pinned": false
+          "version": "0.6.0"
         },
         {
-          "kind": "skill",
           "id": "com.himind.skill.andx-custom-page-development",
-          "required": true,
+          "kind": "skill",
           "min_version": "0.2.0",
-          "version": "0.2.0",
+          "pinned": true,
+          "required": true,
           "sha256": "9b9a56827bdf4bc99ae90ccbf797c3fbe14aedc7fc88f2b6ba269572767dfecd",
           "source": {
-            "kind": "github",
+            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/skill%2Fcom.himind.skill.andx-custom-page-development@0.2.0/com.himind.skill.andx-custom-page-development-0.2.0.hmskill",
             "id": "github:MrBaoquan/himind-ext-projects",
-            "repository": "MrBaoquan/himind-ext-projects",
+            "kind": "github",
             "reference": "skill/com.himind.skill.andx-custom-page-development@0.2.0",
-            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/skill%2Fcom.himind.skill.andx-custom-page-development@0.2.0/com.himind.skill.andx-custom-page-development-0.2.0.hmskill"
+            "repository": "MrBaoquan/himind-ext-projects"
           },
-          "pinned": true
+          "version": "0.2.0"
         }
       ],
       "description": "从静态 H5 或 MyriadBox Web 产物到 AndX 定制页测试、预览、人工审批、激活、二维码和证据验收。",
