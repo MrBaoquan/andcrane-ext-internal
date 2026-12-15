@@ -1,6 +1,6 @@
 # 平台选择与版本事实
 
-> 状态：active ｜ 最后更新：2026-11-24 ｜ 负责人：AndX 维护者
+> 状态：active ｜ 最后更新：2026-12-15 ｜ 负责人：AndX 维护者
 
 ## 识别输入
 
@@ -36,9 +36,15 @@ AndX 源码在手时，从实际根目录读取以下相对路径，不写死机
 
 ## 首版观察边界
 
-2026-11-24 只读核对看到 Unity 包标识 2.4.1、Web SDK 0.1.0、契约包 0.4.0。它们是编写时观察，不是安装要求、最新版本或已发布证明；目标工程以自身锁定版本为准。
+2026-12-15 只读核对看到 Unity 包标识 2.5.0、Web SDK 0.1.0、契约包 0.5.0（契约版本 1.6）。它们是编写时观察，不是安装要求或已发布证明；目标工程以自身锁定版本为准，以实际安装包版本复核。
 
-已找到 Unity 独立/UNIHper 初始化、AIP 履约入口，以及 Web 公开/BFF/Bridge 导出。本次没有验证 UE、WebGL、Android 或 Hub/NetIO 现场可用性。
+已找到 Unity 独立/UNIHper 初始化、AIP 履约入口，以及 Web 公开/BFF/Bridge（含 `createInteractionHost`、`createCustomPageBridge` 与 `requestAction`）导出。当前平台可用性边界：
+
+- **H5 / Web**：公开客户端、同源 BFF、Interaction Bridge 宿主与定制页 Bridge 均有实现，可作为首选接入路径；SDK 从 AndX 的 npm 源获取。
+- **Unity**：`com.parful.andx` 2.5.0，支持 Windows / Android / WebGL 的分享、收图、付费与 AI 能力；AIP 履约运行时只面向 Editor / Windows / Android，WebGL 不走 AIP 直连；WebGL 无安全存储，不能把节点密钥放进浏览器产物，短期 scoped token 仍待实现。
+- **UE**：本仓没有 `com.parful.andx.ue` 实现，按缺口任务处理，不生成虚构包名或安装命令。
+
+本次没有验证 UE、WebGL、Android 或 Hub/NetIO 现场可用性。
 
 旧章节/配置可能仍含 EdgeKey 或原始 IO 示例。字段存在不代表应启用；对照目标契约、服务端与适配层，冲突写入缺口，禁止用旧例绕过安全边界。
 

@@ -44,8 +44,8 @@ AndX 定制页运行在宿主页面的 sandbox iframe 中，只使用 `@mrbaoqua
 
 ## 必须确认的输入
 
-- AndX `project_id` 和可选 `exhibit_id`。
-- `page_key`：2-64 位小写字母、数字或连字符。
+- 工程绑定解析出的 AndX `project_id` 与 `exhibit_id`（开发者交付两者都必填，不能从展示编号或工作台 pid 推断）。
+- `page_key`：开发者交付固定为 `exhibit-{exhibit_id}`（由绑定提供）；只有显式走旧版管理 Profile 时才允许自定义 2-64 位小写字母、数字或连字符。
 - `version`：每次构建不可复用。
 - `display_mode`：`embedded` 或 `immersive`。
 - 最小 Bridge 能力：`required_capabilities` 和 `optional_capabilities`。
@@ -63,6 +63,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 6. 页面不得直接请求 AndX API；禁止引用 `/providers/`、`window.MyriadBox` 或 `myriadbox.runtime.json`。
 7. 移动端至少检查 390×844、430×932 和安全区；`immersive` 模式必须验证全屏铺满。
 8. 文案应说明当前状态、失败原因和可执行的下一步，不使用空泛口号。
+9. 内容提交、上传等受控动作只能使用 AndX 服务端 Page Action Registry 已登记的动作键（当前为 `starlight.draft.save`、`starlight.preview.create`、`starlight.upload.begin`、`starlight.upload.chunk`、`starlight.upload.complete`、`starlight.upload.abort`）：在 manifest 的 `page_actions` 声明白名单、在 Bridge 能力里声明 `action.request`（完整名带 `andx.` 前缀），页面通过 SDK 的 `bridge.requestAction(actionKey, args, { idempotencyKey })` 调用。不得自造动作键，也不能借 Action 访问任意 API；未登记的动作即使打包成功也会在运行时被拒绝，设备生命周期命令不走 Action。
 
 ## 测试与验真
 
@@ -71,6 +72,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 3. `andx.page.test.run`：使用真实 `@mrbaoquan/andx` SDK 运行 sandbox iframe Bridge 夹具。
 4. 可选使用 `exhibit.web.experience.inspect` 检查文案、动态、`prefers-reduced-motion` 和转场规则。
 5. 在真实 `/x/{publicCode}` 入口完成 Console、Network、截图和微信双入口验收。
+6. `andx.page.test.run` 需要工程已安装真实 SDK（当前从 AndX 的 npm 源安装：`npm install @mrbaoquan/andx --registry http://upm.andcrane.com:4873`），也可把包目录传给 `sdk_root`。夹具对 Action 只模拟宿主，不证明服务端已登记动作或现场可用。
 
 `andx.page.test.run` 证明协议和 SDK 契约，不替代页面业务 UI、真实支付、微信环境或现场体验验收。
 
@@ -113,7 +115,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 
 ## 当前接入版本
 
-本流程最低 HiMind Agent 0.3.94、AndX 定制页工具 0.2.0。授权展项目录按 `nextCursor` 继续查询，向目录能力传入 `after_id`，不要把第一页当作全部展项。原生 AI 页面在粘贴阶段本机导入，随后按当前任务工程明确绑定；不使用共享全局展项。
+本流程最低 HiMind Agent 0.3.94、AndX 定制页工具 0.2.1（含 `storage: managed-v1` 声明；0.2.0 在要求该声明的 Agent 上无法加载）。授权展项目录按 `nextCursor` 继续查询，向目录能力传入 `after_id`，不要把第一页当作全部展项。原生 AI 页面在粘贴阶段本机导入，随后按当前任务工程明确绑定；不使用共享全局展项。
 
 后台复制的完整 JSON 应保留 `importProtocol: "himind.credential-import.v1"` 和 `extensionId`。工作台仅识别这个通用信封；普通云端聊天不调用本机导入、不新增 Agent 在线依赖。信封导入遇离线、扩展缺失、授权或验证失败时不保存、不发送原文，只显示通用错误；成功仅持久化脱敏回执。本机 Agent 保管秘密，AndX 扩展解释业务，工作台服务端只拒收未处理信封。任意自由文本密钥、未支持编码/附件、外部客户端历史和直连 Runtime 不在完整保护承诺内。
 
