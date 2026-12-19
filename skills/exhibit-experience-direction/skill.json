@@ -7,7 +7,7 @@
     "content-production",
     "testing-quality"
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "distribution_targets": [
     "workbench",
     "github"
@@ -27,7 +27,9 @@
     "skill.json",
     "references/copy-system.md",
     "references/motion-and-live-scenes.md",
-    "references/experience-acceptance.md"
+    "references/experience-acceptance.md",
+    "references/aesthetic-review.md",
+    "references/aesthetic-scorecard.md"
   ],
-  "release_notes": "0.1.0：建立功能文案、主题文案、稳定转场、意义动态、性能与验收规则。"
+  "release_notes": "补齐 H5 美学审查方法和评分表，明确与现场体验方法的分工。"
 }

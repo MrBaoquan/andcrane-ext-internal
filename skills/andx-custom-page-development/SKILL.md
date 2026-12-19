@@ -1,6 +1,6 @@
 ---
 name: andx-custom-page-development
-description: 开发、测试和交付 AndX Interaction Bridge 定制页；支持任意静态 H5、MyriadBox Web 产物、预览部署和二维码验收。
+description: 开发、测试和交付 AndX Interaction Bridge 定制页；支持任意静态 H5、MyriadBox Web 产物、预览部署和二维码验收，并遵循 AndX 底座通用边界（业务归展项侧）。
 ---
 
 # AndX 定制页开发助手
@@ -9,7 +9,7 @@ description: 开发、测试和交付 AndX Interaction Bridge 定制页；支持
 
 把已确认的展项需求实现为可部署的 AndX 定制页静态 H5，并完成 Bridge 契约测试、打包、预览部署、人工验收、激活和二维码证据闭环。
 
-AndX 定制页运行在宿主页面的 sandbox iframe 中，只使用 `@mrbaoquan/andx` 的 `createCustomPageBridge`。它不直接访问 AndX API、Cookie、OpenID、支付签名、设备命令或 MyriadBox `/providers`。
+AndX 定制页运行在宿主页面的 sandbox iframe 中，只使用 `@mrbaoquan/andx` 的 `createCustomPageBridge`。它不直接访问 AndX API、Cookie、OpenID、支付签名、设备命令或 MyriadBox `/providers`。**AndX 底座只提供通用能力，业务能力由展项自己决策与承载**：不要把某个展项的排队/限额/展示时长/回执等业务写成专属 Action、专属表或专属设备路由塞进底座；具体边界与决策顺序见 [base-boundary.md](references/base-boundary.md)。
 
 必需的 `com.himind.andx-custom-page-tools` 未安装或 Capability 不可用时，停止自动执行并提示安装插件；可以继续做只读需求分析和方案设计，但不得声称已完成测试或部署。
 
@@ -63,16 +63,34 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 6. 页面不得直接请求 AndX API；禁止引用 `/providers/`、`window.MyriadBox` 或 `myriadbox.runtime.json`。
 7. 移动端至少检查 390×844、430×932 和安全区；`immersive` 模式必须验证全屏铺满。
 8. 文案应说明当前状态、失败原因和可执行的下一步，不使用空泛口号。
-9. 内容提交、上传等受控动作只能使用 AndX 服务端 Page Action Registry 已登记的动作键（当前为 `starlight.draft.save`、`starlight.preview.create`、`starlight.upload.begin`、`starlight.upload.chunk`、`starlight.upload.complete`、`starlight.upload.abort`）：在 manifest 的 `page_actions` 声明白名单、在 Bridge 能力里声明 `action.request`（完整名带 `andx.` 前缀），页面通过 SDK 的 `bridge.requestAction(actionKey, args, { idempotencyKey })` 调用。不得自造动作键，也不能借 Action 访问任意 API；未登记的动作即使打包成功也会在运行时被拒绝，设备生命周期命令不走 Action。
+9. 内容提交、上传等受控动作只能使用 AndX 服务端 Page Action Registry 在服版本已登记的**通用**动作键（以当前在服代码的 `ACTION_DEFINITIONS` 为准，如既有的 `starlight.*`）：在 manifest 的 `page_actions` 声明白名单、在 Bridge 能力里声明 `action.request`（完整名带 `andx.` 前缀），页面通过 SDK 的 `bridge.requestAction(actionKey, args, { idempotencyKey })` 调用。不得自造动作键，也不能借 Action 访问任意 API；未登记的动作即使打包成功也会在运行时被拒绝，设备生命周期命令不走 Action。
+10. 页面需要新的业务动作（排队、限额、展示时长、回执、撤回等）时，**不要往 AndX 底座新增展项专属动作/表/路由**：先看底座已有通用能力能否覆盖（例如只需把图片传给展项机可用 `receive-upload` 反向上传）；覆盖不了就在展项侧自建业务服务与自有手机页，展项机对接展项服务。只有确认是跨展项通用能力时才可修改底座并单独评审。详见 [base-boundary.md](references/base-boundary.md)。
+
+## 底座通用边界（重要）
+
+- **底座通用**：Interaction Bridge、会话/身份、定制页托管与部署、已登记的通用 Page Action、`receive-upload` 反向上传、设备 HMAC/心跳、AIP/媒体等。
+- **业务归展项**：排队规则、限额、展示时长、状态机、回执/撤回、照片生命周期、业务文案与页面由展项自建服务/展项机/展项页面承载（参考案例 `欢迎屏/service/`：手机页同源 HTTP + `x-screen-key` 展项机接口，不依赖 AndX 定制代码）。
+- **禁止**为单个展项在 AndX core 增加专属 `ACTION_DEFINITIONS` 分支、实体/迁移、控制器或服务注入；定制页受宿主能力限制不是往底座塞业务的理由。
+- **教训**：2026-12-17 曾把欢迎屏 `welcome.*` 动作、`welcome_avatar_task` 表与 `/api/edge/welcome-avatar/*` 写进底座并上线，随后按决策 A 全部回滚（表回退、切回旧镜像、删除自定义镜像与本地代码、路由验证 404），业务迁回展项侧。完整回滚步骤、展项自建服务验收顺序与“确需通用能力”发布注意见 [base-boundary.md](references/base-boundary.md)。
+
+## 线上接入要点（实测踩坑）
+
+1. **pageKey 固定规则**：开发者 API 上传路径为 `/api/developer/projects/{projectId}/exhibits/{exhibitId}/pages` 时，`pageKey` 必须为 `exhibit-{exhibitId}`；manifest 中 `version`、`display_mode`、`page_actions` 必须与上传参数/页面一致。上传前核对线上已有版本的 SHA-256，同一版本不同 SHA 直接阻断。
+2. **CORS 与 opaque origin**：sandbox iframe（`allow-scripts` 无 `allow-same-origin`）为 opaque origin，ES module 与静态资源请求按 CORS 处理。线上 `/interaction-pages/...` 由 Nginx 附带 `Access-Control-Allow-Origin: *`；本地宿主模拟器应复制 `wwwroot` 到临时目录后注入 CORS 并改副本的 `parentOrigin`，**不要修改生产 `wwwroot` 里的 `parentOrigin`，其值从目标环境配置读取**。
+3. **隔离预览不等于业务通过**：官方隔离预览授予 Bridge 能力，但 `requestAction` 固定返回 `ACTION_NOT_ALLOWED`（防止预览产生真实副作用）；页面应展示明确失败提示并停留原页。业务验收必须用真实微信会话或展项自有服务的真实端到端测试；如果页面依赖的自定义业务动作需要往底座加专属代码，停下来按 [base-boundary.md](references/base-boundary.md) 改用通用能力或展项侧服务。
+4. **`/x/{publicCode}` 仅微信内可用**：桌面浏览器打开会显示“请在微信中打开”（并产生一次未走微信 OAuth 的 401 响应），这是设计行为；固定二维码编码 `/x/{publicCode}`，不要编码静态版本 URL。
+5. **凭证安全**：官方工具流程要求通过 `himind.credential-import.v1` 安全导入开发者接入 JSON，Agent 只持有 `credential_ref`。若当前会话无法完成安全导入，只有在用户明确提供凭证并授权后才可直接使用 AndX 开发者 API；凭证仅存本机私有目录，不进入工作区、日志、候选包或证据，生产激活必须由用户确认精确版本与 SHA。
+6. **测试工具边界**：`andx.page.test.run` 的注入夹具依赖页面 `#status` / `#detail` 节点，业务页面可能等待超时；把它记录为工具限制，不伪造通过，改用自有真实 Edge/Playwright 流程测试 + 生产冒烟。
 
 ## 测试与验真
 
 1. `andx.page.project.inspect`：检查静态目录、入口、文件类型、大小和 MyriadBox 运行时边界。
 2. `andx.page.contract.validate`：检查 page key、版本、展示模式和 Bridge 能力。
-3. `andx.page.test.run`：使用真实 `@mrbaoquan/andx` SDK 运行 sandbox iframe Bridge 夹具。
+3. `andx.page.test.run`：使用真实 `@mrbaoquan/andx` SDK 运行 sandbox iframe Bridge 夹具。它依赖注入夹具的 `#status/#detail` 节点，业务页面可能超时；超时不算通过，也不代表页面错误，需用自有真实浏览器测试覆盖 UI 流程并在交付说明中注明。
 4. 可选使用 `exhibit.web.experience.inspect` 检查文案、动态、`prefers-reduced-motion` 和转场规则。
-5. 在真实 `/x/{publicCode}` 入口完成 Console、Network、截图和微信双入口验收。
-6. `andx.page.test.run` 需要工程已安装真实 SDK（当前从 AndX 的 npm 源安装：`npm install @mrbaoquan/andx --registry http://upm.andcrane.com:4873`），也可把包目录传给 `sdk_root`。夹具对 Action 只模拟宿主，不证明服务端已登记动作或现场可用。
+5. 在真实 `/x/{publicCode}` 入口完成 Console、Network、截图和微信双入口验收（桌面只能验证“请在微信中打开”的拦截提示，真机需微信环境）。
+6. `andx.page.test.run` 需要工程已安装真实 SDK（当前从 AndX 的 npm 源安装：`npm install @mrbaoquan/andx --registry http://upm.andcrane.com:4873`），也可把包目录传给 `sdk_root`。夹具对 Action 只模拟宿主，不证明服务端已登记动作、页面真实流程或现场可用。
+7. 涉及真实 Action 的页面：本地自测 → 线上隔离预览（只验证加载/握手/本地处理/失败提示）→ 服务端动作已部署 → 生产 API 冒烟（临时会话，事后清理）→ 微信真机；每层结果分开记录，不互相替代。
 
 `andx.page.test.run` 证明协议和 SDK 契约，不替代页面业务 UI、真实支付、微信环境或现场体验验收。
 
@@ -80,7 +98,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 
 1. `andx.page.package` 生成不可变 ZIP、`manifest.json` 和 SHA-256；动作白名单通过 `page_actions` 写入 manifest。
 2. `andx.page.deploy.preview` 根据工程绑定，通过短期调用 Broker 使用个人开发凭证上传候选；不传原始密钥。
-3. 读取回执的 `preview.previewUrl` 打开真实 Bridge 隔离预览，支付、内容提交和现场动作停用。此时 `/x/` 仍为现有线上版本。
+3. 读取回执的 `preview.previewUrl` 打开真实 Bridge 隔离预览，支付、内容提交和现场动作停用（`requestAction` 固定返回 `ACTION_NOT_ALLOWED`）。此时 `/x/` 仍为现有线上版本。预览 URL 含临时 token，只从命令行传入，不写入报告或工作区。
 4. 上传前必须核对现有版本的 SHA-256；相同版本但 SHA 不同直接阻断。
 5. 健康检查失败时不得进入人工生产审批。
 
@@ -104,13 +122,16 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 - 支付无结果：等待宿主最终态，不以客户端回调代替服务端状态。
 - 上传冲突：核对 page key、version 和 SHA，不覆盖不可变版本。
 - 健康检查失败：查看部署 URL、Content-Type 和 Nginx/MinIO 链路。
+- Action 运行时被拒：确认动作已在**在服**服务端登记并部署、已写入 manifest `pageActions`；隔离预览中的 `ACTION_NOT_ALLOWED` 是预期行为。
+- 设备接口 401/409：核对签名原文（含 `/api` 前缀、空 body 摘要）、毫秒时间戳与 nonce 唯一性；409 多为任务已终态/撤回或重复完成，按状态机处理而不是盲目重试。
 
 ## 完成标准
 
-- 静态契约、Bridge 测试、打包和预览健康检查全部通过。
+- 静态契约、Bridge 测试、打包和预览健康检查全部通过；未能运行的官方工具项如实标注原因，不伪造通过。
 - 真实 `/x/` 页面证据包含截图、Console、Network、制品 SHA 和当前版本。
 - 人工确认微信双入口与二维码。
 - 生产激活有审批、精确回执和可回滚目标。
+- 页面只使用在服通用动作或底座已有通用能力；涉及排队/回执/撤回等业务能力时已在展项侧实现并完成真实浏览器/真实客户端联调，未为单个展项修改 AndX 底座（或确有通用能力改动并完成评审、发布、回滚准备与数据清理）。
 设备接入码是 bearer 凭证。设备接入能力只向普通工具结果返回私有交接路径；不要读文件并粘贴到对话，交由可信设备部署流程消费，使用后清理。工作流默认 preview_ready 出口，生产需明确选择发布出口。
 
 ## 当前接入版本
@@ -120,5 +141,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 后台复制的完整 JSON 应保留 `importProtocol: "himind.credential-import.v1"` 和 `extensionId`。工作台仅识别这个通用信封；普通云端聊天不调用本机导入、不新增 Agent 在线依赖。信封导入遇离线、扩展缺失、授权或验证失败时不保存、不发送原文，只显示通用错误；成功仅持久化脱敏回执。本机 Agent 保管秘密，AndX 扩展解释业务，工作台服务端只拒收未处理信封。任意自由文本密钥、未支持编码/附件、外部客户端历史和直连 Runtime 不在完整保护承诺内。
 
 MyriadBox 构建的已知启动包装由检查工具写入独立内容寻址适配目录，原始构建不变；仅移除平台生成的启动包装。业务仍依赖宿主、父目录资源或未知内联脚本时拒绝交付，需要显式移植。SDK 默认从工程及父级 node_modules 查找。Workflow 统一开发入口，构建来源只选一次，默认止于预览；发布说明有默认值。
+
+0.4.0 更正：0.3.0 中“把新业务 Action、实体/迁移、设备领取回执接口加到 AndX 底座”的指引已废弃并删除（`server-page-actions.md` 已移除），改为 [base-boundary.md](references/base-boundary.md)：底座只做通用能力，业务由展项侧自建服务承载；附 2026-12-17 欢迎屏底座回滚记录、`receive-upload` 等通用能力用法与展项服务验收顺序。另保留：dev API `pageKey=exhibit-{id}`、sandbox opaque origin 的 CORS 要求、隔离预览停用 Action、`/x/` 仅微信、`andx.page.test.run` 夹具限制。workflow 的 `min_version: 0.2.0` 兼容 0.4.0。
 
 确定性工具自动登记候选/Bridge/部署/证据回执；规格与候选验收报告经 andx.page.receipt.save 登记，发布回执只能来自真实 API。

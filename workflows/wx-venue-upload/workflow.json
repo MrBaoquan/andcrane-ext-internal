@@ -1,12 +1,15 @@
 {
   "schema_version": "workflow_package.v1",
   "id": "com.himind.workflow.wx-venue-upload",
-  "version": "1.4.4",
-  "distribution_targets": ["workbench", "github"],
+  "version": "1.5.2",
+  "distribution_targets": [
+    "workbench",
+    "github"
+  ],
   "name": "展馆预约小程序上传",
   "description": "选择展馆和服务器环境，构建后上传微信体验版。",
-  "release_notes": "稳定 ID 调整为 wx-venue-upload，显示名称为“展馆预约小程序上传”；入口出口与执行流程保持不变。需要插件 0.3.19。",
-  "min_agent_version": "0.3.47",
+  "release_notes": "共用微信 CI 交付步骤，保留展馆表单、连接器、渠道触发和审批。",
+  "min_agent_version": "0.3.94",
   "local_requirements": {
     "platform": "windows",
     "workspace": "git",
@@ -31,13 +34,19 @@
       "id": "build",
       "at_step": "WX-BUILD",
       "label": "构建交付候选",
-      "requires": ["workspace"]
+      "requires": [
+        "workspace"
+      ]
     },
     {
       "id": "upload",
       "at_step": "WX-UPLOAD",
       "label": "上传已有候选",
-      "requires": ["candidate", "readiness", "approval"]
+      "requires": [
+        "candidate",
+        "readiness",
+        "approval"
+      ]
     }
   ],
   "default_entrypoint": "build",
@@ -46,13 +55,17 @@
       "id": "candidate_ready",
       "at_step": "WX-CANDIDATE",
       "label": "候选已冻结",
-      "produces": ["candidate"]
+      "produces": [
+        "candidate"
+      ]
     },
     {
       "id": "experience_version",
       "at_step": "WX-UPLOAD",
       "label": "体验版已上传",
-      "produces": ["experience_version"]
+      "produces": [
+        "experience_version"
+      ]
     }
   ],
   "default_exitpoint": "experience_version",
@@ -68,7 +81,7 @@
       {
         "id": "com.himind.wechat-miniprogram-tools",
         "required": true,
-        "min_version": "0.3.19"
+        "min_version": "0.4.4"
       }
     ],
     "connectors": [

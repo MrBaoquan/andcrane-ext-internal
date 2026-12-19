@@ -7,6 +7,10 @@ description: 识别已有工程的宿主与 AndX 能力，选择 SDK、BFF、Bri
 
 为已有工程选择 AndX 接入路径、完成最小适配并按证据验收。仅开发普通 UI、发布 UPM 包或交付定制页时使用相应技能，本技能只补充 AndX 接入决策。
 
+## 定制页交付入口
+
+平台接入先核实目标宿主和能力清单。普通 H5 不需要 Bridge 时留在网页路线。需要 AndX 定制页时将宿主版本、身份、已确认能力和验收目标移交 `andx-custom-page-development` 与 `com.himind.workflow.andx-custom-page-delivery`，由交付工作流负责契约测试、预览、恢复和审批。仅在明确采用 MyriadBox 时启用展项构建和体验检查。
+
 ## 先识别工程与事实源
 
 1. 读取目标仓库指令、工作区现状、依赖锁文件和构建目标，确认用户所需能力。不要从操作系统推断宿主，不假设已安装 UNIHper、IODevice 或 MyriadBox。

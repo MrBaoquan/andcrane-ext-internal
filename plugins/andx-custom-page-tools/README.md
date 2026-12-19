@@ -13,7 +13,17 @@
 - `andx.page.qr.export`：导出固定 `/x/{publicCode}` 互动二维码 PNG。
 - `andx.page.evidence.pack`：汇总候选包、二维码和验收附件为 SHA-256 证据清单。
 
-`andx.page.test.run` 覆盖握手、能力协商、状态读取、支付成功/取消、支付事件、展项状态事件、Bridge 撤销、Console 与运行时异常。测试使用 Node 内置 CDP，不依赖 Playwright 或 npm 安装。
+`andx.page.test.run` 覆盖握手、能力协商、状态读取、支付成功/取消、支付事件、展项状态事件、Bridge 撤销、Console 与运行时异常。测试使用 Node 内置 CDP，不依赖 Playwright 或 npm 安装。注入夹具依赖页面 `#status` / `#detail` 节点，业务页面可能等待超时；超时按工具限制记录，不伪造通过。
+
+## 线上接入事实（实测）
+
+- 开发者 API 上传时 `pageKey` 固定为 `exhibit-{exhibitId}`；manifest 的 `version` / `displayMode` / `pageActions` 必须与上传参数一致。
+- sandbox iframe 为 opaque origin：线上 `/interaction-pages/...` 由 Nginx 返回 `Access-Control-Allow-Origin: *`；本地宿主只能在临时副本注入 CORS 并改 `parentOrigin`。
+- **底座只做通用能力**：不得为单个展项在 AndX 服务端新增专属 Page Action、数据表/迁移或设备路由。页面需要业务动作（排队、限额、展示时长、回执、撤回等）时，先看底座已有通用能力（如 `receive-upload` 反向上传、既有通用动作）；覆盖不了就在展项侧自建业务服务与自有页面，展项机对接展项服务。2026-12-17 曾把欢迎屏 `welcome.*` 加进底座并上线，随后按决策全部回滚，记录见技能 `andx-custom-page-development` 的 `references/base-boundary.md`。
+- 官方隔离预览授予 Bridge 能力但停用真实动作（`requestAction` 返回 `ACTION_NOT_ALLOWED`），不能证明服务端可用，也不能作为业务验收。
+- `/x/{publicCode}` 仅微信内可用，桌面浏览器显示“请在微信中打开”属设计行为；固定二维码只编码 `/x/{publicCode}`。
+- 展项自有服务的展项机接口与密钥由展项自己决定，密钥只放工程外配置或环境变量，不进入网页、包、日志或证据；若使用 AndX 设备接口，其节点密钥同样只放工程外。
+- 底座边界、通用能力选择、回滚步骤与展项服务验收顺序见技能 `andx-custom-page-development` 的 `references/base-boundary.md`。
 
 ## 构建来源
 

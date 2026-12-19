@@ -6,10 +6,10 @@
     "software-engineering",
     "testing-quality"
   ],
-  "version": "0.2.1",
+  "version": "0.4.0",
   "scope": "organization",
-  "description": "使用任意静态 H5 或 MyriadBox Web 产物开发和交付 AndX 定制页。",
-  "release_notes": "0.2.1：修正 Bridge 能力清单（补 andx.action.request）、开发者绑定 page_key 规则、Page Action 白名单与 SDK 获取说明；要求定制页工具 0.2.1。",
+  "description": "使用任意静态 H5 或 MyriadBox Web 产物开发和交付 AndX 定制页；遵循底座通用边界，业务能力归展项侧。",
+  "release_notes": "底座只承载通用能力，展项业务由独立服务承载。补充服务验收顺序和证据边界，保留 pageKey、CORS、隔离预览、微信路由、测试夹具与发布回滚要求。",
   "min_agent_version": "0.3.94",
   "supported_clients": [
     "agent-skills"
@@ -132,7 +132,8 @@
     "references/bridge-contract.md",
     "references/build-provider.md",
     "references/delivery-gates.md",
-    "references/troubleshooting.md"
+    "references/troubleshooting.md",
+    "references/base-boundary.md"
   ],
   "distribution_targets": [
     "workbench",

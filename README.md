@@ -1,8 +1,8 @@
-# HiMind Agent 项目扩展仓
+# HiMind Agent 行业与项目扩展
 
-存放**具体项目交付流程**的 HiMind Agent 扩展。这里的扩展只服务某个项目的实际环境，
-离开该项目就没有意义；通用能力仍然放在官方扩展仓
-[MrBaoquan/himind-extensions](https://github.com/MrBaoquan/himind-extensions)。
+这里维护展馆小程序、展项、AndX 与行业工具。展馆参数、平台契约、内网分发细节和验收证据归本仓。可跨行业复用的工具、方法及专家归 [通用扩展源](https://github.com/MrBaoquan/himind-extensions)。
+
+开发时由本仓引用通用源，在 Agent 中复用已激活并满足版本要求的依赖。更新微信通用步骤或展项共享阶段后，从通用源运行 `node tools/align-workflows.mjs` 检查差异。确认变更后加 `--write` 更新派生内容，并分别构建受影响的工作流。
 
 ## 本仓扩展
 
@@ -22,6 +22,7 @@
 | AndX 定制页开发助手 | skill | `com.himind.skill.andx-custom-page-development` | 复用 MyriadBox Web 或任意静态产物开发、测试和交付 Interaction Bridge 定制页 |
 | AndX 定制页交付 | workflow | `com.himind.workflow.andx-custom-page-delivery` | 规格、开发、Bridge 测试、候选包、预览、审批、激活、二维码与证据验收 |
 | AndX 跨平台接入助手 | skill | `com.himind.skill.andx-platform-integration` | 识别 Unity/UNIHper、H5/MyriadBox 接入路径，路由定制页，并按契约、构建和实测证据验收；UE/WebGL/Hub 按能力检查缺口 |
+| Unity 中英文切换接入助手 | skill | `com.himind.skill.unity-cn-en-localization` | 维护 Unity 工程中英文资源与本地化约定。 |
 
 ## 在 Agent 里安装
 
@@ -33,18 +34,12 @@
 
 ### 本地工作副本
 
-开发中的扩展不依赖 Release Catalog。未发布时 `.himind/catalog.json` 为空是正常状态，
-本地来源读取仓库根目录的 `extensions.json`：
+在 Agent 的扩展工作区选择本地仓库。源码入口为 `extensions.json`。选中项目构建后，已验证并启用的开发版即可使用。以构建回执、运行目录和实际版本为准。分发索引 `.himind/catalog.json` 只表示可分发制品。
 
-```powershell
-himind-agent extension source add-local himind-ext-projects <repo> extensions.json
-himind-agent extension source refresh
-himind-agent extension source install plugin com.himind.exhibit-development-tools
-himind-agent extension source install skill com.himind.skill.exhibit-web-development
-himind-agent extension source install workflow com.himind.workflow.exhibit-web-development
-```
-
-安装后可在扩展工作区看到源码项目，在“我的能力”和“工作流”中使用对应版本。
+- 展馆流程共享通用小程序交付步骤，保留独立连接器、渠道触发、环境输入和上传审批。
+- Unity 与 Web 共享脚本、规格和证据规范，分别保留平台运行时、测试和交付要求。H5 体验方向负责实现细节，现场交互、复位与验收沿用通用方法。
+- AndX 平台接入负责确定接入路径。定制页开发与交付负责 Bridge 验证、候选、审批和证据。
+- UPM 的内网发布细节见 [内部仓库说明](skills/upm-package-development/references/internal-registry.md)。Unity 本地化与 krpano 归行业工具组，继续使用当前 ID。
 
 ## 发布
 

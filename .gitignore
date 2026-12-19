@@ -44,3 +44,19 @@ skills/*/.kiro/
 skills/*/.opencode/
 skills/*/.workbuddy/
 skills/*/.zcode/
+/.himind/skills.lock.json
+/.himind/media-toolkit/
+
+# Agent 在源根构建后自动生成的客户端投影。技能源码统一在 skills/。
+/.agent/skills/
+/.agents/skills/
+/.claude/skills/
+/.cline/skills/
+/.codebuddy/skills/
+/.cursor/skills/
+/.gemini/skills/
+/.github/skills/
+/.kiro/skills/
+/.opencode/skills/
+/.workbuddy/skills/
+/.zcode/skills/

@@ -1,14 +1,14 @@
 {
   "schema_version": "workflow_package.v1",
   "id": "com.himind.workflow.exhibit-web-development",
-  "version": "0.4.2",
+  "version": "0.4.4",
   "distribution_targets": [
     "workbench",
     "github"
   ],
   "name": "展项 Web 开发",
   "description": "从脚本或规格出发，使用 MyriadBox 模板和 AI/CDP 调试完成 H5 开发，构建 Web/Windows/Android 多目标，验证独立 dist、APK 与设备证据。",
-  "release_notes": "0.4.2：开发步骤支持真实 Provider 浏览器调试。",
+  "release_notes": "共用展项脚本、规格和证据阶段，纳入 H5 美学复核和多端验证。由 Agent 在可用的外部执行器中选路。",
   "min_agent_version": "0.3.90",
   "execution_policy": "segmented",
   "entrypoints": [
@@ -114,21 +114,18 @@
       {
         "id": "com.himind.skill.exhibit-experience-direction",
         "required": true,
-        "min_version": "0.1.0"
+        "min_version": "0.1.1"
       }
     ],
     "plugins": [
       {
         "id": "com.himind.exhibit-development-tools",
         "required": true,
-        "min_version": "0.5.2"
+        "min_version": "0.6.1"
       }
     ],
     "connectors": [],
-    "runtimes": [
-      "codex",
-      "himind.builtin"
-    ]
+    "runtimes": []
   },
   "candidate": {
     "required": true,
@@ -400,6 +397,18 @@
         "path": "input.evidence_items",
         "value": []
       },
+      "input": {
+        "exhibit_id": "input.exhibit_id",
+        "local_path": "input.evidence_path",
+        "request_key": "input.evidence_request_key",
+        "artifact_kind": "input.evidence_kind",
+        "checkpoint_id": "",
+        "spec_revision": 0,
+        "requirement_ids": [],
+        "metadata": {
+          "source": "exhibit-development-workflow"
+        }
+      },
       "runtime": {
         "provider": "auto",
         "prompt": "使用 $exhibit-web-development 和 Workbench Provider，读取 EXW-EVIDENCE-PACK 清单，逐项上传并回读。Artifact metadata 必须包含 candidate SHA-256、checkpoint_id、spec_revision、requirement_ids 和 provider_mode。不得上传原始脚本或本机绝对路径。",
@@ -480,8 +489,13 @@
     "entry": "ui/workflow-view.json"
   },
   "supported_runtimes": [
-    "codex",
-    "himind.builtin"
+    "personal.codex",
+    "personal.github-copilot"
   ],
-  "created_at": "2026-10-28T00:00:00Z"
+  "created_at": "2026-10-28T00:00:00Z",
+  "optional_providers": [
+    "acp.claude",
+    "acp.codex",
+    "acp.opencode"
+  ]
 }
