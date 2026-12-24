@@ -1,14 +1,14 @@
 {
   "schema_version": "workflow_package.v1",
   "id": "com.himind.workflow.exhibit-development",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "distribution_targets": [
     "workbench",
     "github"
   ],
   "name": "展项开发",
   "description": "导入展项脚本，确认开发规格，结合 UNIHPer 约束完成开发，并同步可检索的截图、视频或测试证据。",
-  "release_notes": "共用展项脚本、规格和证据阶段，保留 Unity 工程检查。由 Agent 在可用的外部执行器中选路。",
+  "release_notes": "Unity 直接进入开发时也要盘点工程，先映射并复用原页面和视频，再把运行证据写入开发检查点。",
   "min_agent_version": "0.3.90",
   "execution_policy": "segmented",
   "entrypoints": [
@@ -211,7 +211,7 @@
       ],
       "runtime": {
         "provider": "auto",
-        "prompt": "使用 $exhibit-development 和 $unihper-unity-development，在当前展项工程中按已发布规格完成一个有界开发任务。开始前先确认 MCP 就绪：读心跳文件 %USERPROFILE%/.unity-mcp/unity-mcp-status-*.json，核对工程已打开、reloading 为 false、端口与 ProjectVersion 和客户端版本一致；工程未打开时按 ProjectSettings/ProjectVersion.txt 的版本启动对应 Unity 并等到就绪，MCP 不可用不得跳过验证。再读取工作区和规格，遵守 UNIHPer 生命周期；每次修改后编译、检查 Console、运行最小测试并对 UI/交互截图。不得提交、推送或发布。返回 DevelopmentCheckpoint，严格符合 result_schema。",
+        "prompt": "使用 $exhibit-development 和 $unihper-unity-development，在当前工程按已发布规格完成一个有界任务。读取本轮 workflow_context.steps[\"EX-PROJECT-INSPECT\"]。直接从 development 进入、接力、结果缺失或与当前工程不符时，主动调用 exhibit.project.inspect(project_root=input.workspace_root)。核对 mcp 和 %USERPROFILE%/.unity-mcp/unity-mcp-status-*.json 中的目标工程、端口、引擎与客户端版本及 reloading=false，多实例先选定目标。工程未打开时按 ProjectSettings/ProjectVersion.txt 启动匹配的 Unity 并等到就绪。插件或能力不可用、旧版缺少 asset_inventory 时，只读人工核对工程文件和可访问的 MCP 实例，记录限制。无法确认就绪或资源归属时阻塞相关需求。\n实现前先核对 asset_inventory、场景和 Prefab 真实节点、加载配置及原视频绑定。样例缺失、截断、跳过链接或读取异常须补查。逐条建立并随接力传递“需求 → 已有页面、具体节点与媒体 → 加载方式 → 缺口 → 运行证据”映射，覆盖 UIPrefabs、UI Prefabs/Windows、二级页面和返回链路。必须复用已有成品，硬件模拟只替代输入，禁止挂空壳再用全屏代码绘图替代美术。仅用户明确授权替换或核实无可用素材时，说明依据并最小补齐。\n遵守 UNIHPer 生命周期，每次修改后编译、检查 Console、运行最小测试，通过真实 UI 操作核对运行实例与原资源，对 UI 和交互保留目标分辨率截图，涉及视频时核对原片真实播放帧推进及对应画面。返回严格符合 result_schema 的 DevelopmentCheckpoint，requirements[].note 写页面与媒体相对路径、节点、加载方式、缺口、依据和限制，verification.visual 用字符串数组逐条关联需求 ID、实例与原资源、播放帧和截图路径。未知、仅模拟或缺证据的项不得 passed。不得提交、推送或发布。",
         "workspace_path": "input.workspace_root",
         "result_schema": "artifacts/development-checkpoint.schema.json",
         "tool_policy": "default",

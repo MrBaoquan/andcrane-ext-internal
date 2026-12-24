@@ -7,8 +7,8 @@
     "content-production"
   ],
   "description": "解析展项脚本、创建 MyriadBox 模板、启动 AI/CDP 调试、检查体验规则、构建多目标产物并生成证据。",
-  "release_notes": "0.6.1：声明 HiMind 托管存储布局，兼容 managed-v1。",
-  "version": "0.6.1",
+  "release_notes": "0.6.2 在 Unity 工程检查中增加只读资源盘点，优先列出已有 UI 页面和视频，区分样例截断与扫描不完整。",
+  "version": "0.6.2",
   "entry": "bin/exhibit-development-tools.exe",
   "runtime": "process-jsonrpc-stdio",
   "storage": "managed-v1",
@@ -67,7 +67,7 @@
     },
     {
       "id": "exhibit.project.inspect",
-      "description": "识别 Unity 版本、UNIHper 配置与 MCP 就绪状态。",
+      "description": "检查 Unity 版本、UNIHper 配置和 MCP 就绪状态，盘点已有页面与媒体。",
       "availability": "local",
       "timeout_seconds": 60,
       "risk_level": "read_only",

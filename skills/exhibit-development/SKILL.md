@@ -34,7 +34,7 @@ system.capability_invoke(id, args)
 | --- | --- | --- |
 | `exhibit.script.parse` | `script_path` | 本地解析，旧版 .doc 返回明确阻塞 |
 | `exhibit.script.spec.validate` | `content_json` 或 `spec_path` | 发布规格前必调 |
-| `exhibit.project.inspect` | `project_root` | 读 Unity 版本、UNIHPer 配置、程序集与 **MCP 就绪状态**（`mcp` 段） |
+| `exhibit.project.inspect` | `project_root` | 读 Unity 版本、UNIHPer 配置、程序集、`mcp` 就绪状态及可选的 `asset_inventory` 资源盘点 |
 | `exhibit.evidence.pack` | `workspace_root` + `items[]` | 生成带 SHA-256 的证据清单 |
 | `workbench.context.resolve` | `query` | 用展项名换稳定 `pid` 的唯一正路 |
 | `workbench.exhibit.artifact.upload` | `exhibit_id`、`local_path`、`request_key`、`artifact_kind` | `request_key` 是幂等键 |
@@ -45,7 +45,8 @@ system.capability_invoke(id, args)
 ## 开始前
 
 0. **先确认 MCP 就绪**，这是自动化验证的前提，不通过则不得宣称完成：
-   - 最省事的方式是调用 `exhibit.project.inspect(project_root)`，读它返回的 `mcp` 段；
+   - 核对目标工作区，读取本轮 `EX-PROJECT-INSPECT` 结果。直接从 `development` 开始、接力或结果过期时主动调用 `exhibit.project.inspect(project_root)`，同时检查 `mcp` 和 `asset_inventory`。
+   - 插件或能力不可用、旧版缺少盘点时，只读人工核对工程文件和可访问的 MCP 实例，记录检查范围与限制。无法核实目标、就绪状态或资源归属时，阻塞相关需求。
    - `mcp.state` 为 `ready` 且 `version_match` 为 `true` 才算可用；
    - `not_running` 说明工程没开：按 `ProjectSettings/ProjectVersion.txt` 的 `m_EditorVersion` 启动对应 Unity，再重新 inspect 直到 `ready`；
    - `reloading` 等它变 `ready`，不要在此期间调用工具；
@@ -58,6 +59,16 @@ system.capability_invoke(id, args)
 3. 检查目标 Unity 工程：Unity 版本、UNIHPer 配置、程序集注册、场景、资源配置和自动化通道。
 4. 读取项目 `.himind/exhibit-profile.json`（如存在）；项目 Profile 优先于本 Skill 的默认假设。
 5. 记录 `exhibit_pid`、脚本版本、规格修订、SVN revision、工作区路径和当前 Agent ID。
+
+## 改动前逐条映射
+
+按 `requirement_id` 建立 **需求 → 已有页面、具体节点与媒体 → 加载方式 → 缺口 → 运行证据** 映射。先列待验证的行为，执行后回填实测结果。开工、恢复和接力都要核对这份映射。
+
+- 从 `asset_inventory.ui_prefabs` 和 `videos` 定位原页面与视频。展开 `UIPrefabs`、`UI Prefabs/Windows` 等目录下的实际 Prefab 和场景，逐级核对入口、二级页面、按钮、播放器及返回路径。样例缺失、截断、跳过链接或读取异常时补查，不能据此认定没有素材。
+- 已有成品必须复用。在原节点接线，沿用原资源键、页面生命周期和媒体。禁止只加载空壳、隐藏原界面或叠加全屏代码绘图替代美术。模拟硬件时只替换输入源，仍走原界面、反馈和播放链路。
+- 仅在用户明确授权替换或核实确无可用素材时，写明授权范围或排查依据，按缺口最小补齐。无法确认的项保留为未知，不擅自重做。
+
+操作和接力示例见 [开发循环](references/development-loop.md)。
 
 ## 脚本到规格
 
@@ -94,7 +105,7 @@ system.capability_invoke(id, args)
 1. 截图、视频、测试报告和构建包必须经证据清单能力计算大小和 SHA-256。
 2. 通过 `workbench.exhibit.artifact.upload` 上传到工作台，并回读列表确认可检索。
 3. 每个 Artifact 关联 `checkpoint_id`、`spec_revision`、`requirement_ids` 和必要 metadata。
-4. 交付前逐条核对需求矩阵；人工验收项不得自判完成。
+4. 逐条核对运行中实例与原 Prefab、节点和媒体绑定，记录真实播放帧推进和目标分辨率截图。将映射和限制写入 `requirements[].note`，运行证据写入 `verification.visual`。未知、仅模拟、缺证据及待人工验收项不得自判通过。
 5. 只有需求覆盖、测试、截图/视频、Console 和工作台回读全部有证据时才报告完成。
 
 详细门禁见 [evidence-and-acceptance.md](references/evidence-and-acceptance.md)。
@@ -104,7 +115,7 @@ system.capability_invoke(id, args)
 执行结束时返回：
 
 - 展项 `pid`、脚本版本、规格修订、SVN revision
-- 本轮完成的需求和未完成的需求
+- 本轮完成和未完成的需求、接力所需的资源映射、未核实项与证据位置
 - 修改文件与工作区路径
 - 编译、测试、Console 和视觉证据
 - 已上传的 Artifact ID、SHA-256 和回读结果

@@ -6,7 +6,7 @@
     "software-engineering",
     "content-production"
   ],
-  "version": "0.2.0",
+  "version": "0.2.1",
   "distribution_targets": [
     "workbench",
     "github"
@@ -36,5 +36,5 @@
     "references/development-loop.md",
     "references/evidence-and-acceptance.md"
   ],
-  "release_notes": "0.2.0：MCP 就绪门禁前置为开工第 0 步，补充能力发现流程、证据清单与检查点字段契约、人工补充来源与规格修订规则。"
+  "release_notes": "0.2.1 要求开工和接力时逐条映射已有页面、节点和媒体，验收时核对运行实例、播放帧和截图。"
 }

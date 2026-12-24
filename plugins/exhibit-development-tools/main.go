@@ -1049,6 +1049,7 @@ func inspectProject(root string) (map[string]any, error) {
 		"unity_version":    version,
 		"unihper":          unihper,
 		"mcp":              inspectUnityMCP(abs, version),
+		"asset_inventory":  inspectAssets(assetsDir, assetEntryLimit),
 		"checks":           checks,
 		"package_manifest": manifest,
 		"blockers":         blockers,

@@ -20,6 +20,7 @@
 - 开发者 API 上传时 `pageKey` 固定为 `exhibit-{exhibitId}`；manifest 的 `version` / `displayMode` / `pageActions` 必须与上传参数一致。
 - sandbox iframe 为 opaque origin：线上 `/interaction-pages/...` 由 Nginx 返回 `Access-Control-Allow-Origin: *`；本地宿主只能在临时副本注入 CORS 并改 `parentOrigin`。
 - **底座只做通用能力**：不得为单个展项在 AndX 服务端新增专属 Page Action、数据表/迁移或设备路由。页面需要业务动作（排队、限额、展示时长、回执、撤回等）时，先看底座已有通用能力（如 `receive-upload` 反向上传、既有通用动作）；覆盖不了就在展项侧自建业务服务与自有页面，展项机对接展项服务。2026-12-17 曾把欢迎屏 `welcome.*` 加进底座并上线，随后按决策全部回滚，记录见技能 `andx-custom-page-development` 的 `references/base-boundary.md`。
+- **基础设施归底座（开发者不碰 nginx/compose）**：展项服务需要独立入口时，使用底座统一托管的开发者自定义服务（svc，`custom-service` 模块）：开发者 API 注册 `serviceKey` → 设置受管密钥 → 登记不可变镜像版本（精确 `imageId`）→ 精确确认激活/回滚/停止；底座创建隔离容器与命名卷并生成受管 nginx 路由 `/svc/{serviceKey}/`（`nginx -t` + reload、`proxy_cookie_path` 收敛 Cookie 作用域）。不得手写或修改 AndX nginx、compose、宿主机端口或 `andx_default` 共享网络；2026-12-21 欢迎屏已从手工 `/welcome/` 迁移到 `/svc/welcome/`（旧入口 404，端到端 22/22）。
 - 官方隔离预览授予 Bridge 能力但停用真实动作（`requestAction` 返回 `ACTION_NOT_ALLOWED`），不能证明服务端可用，也不能作为业务验收。
 - `/x/{publicCode}` 仅微信内可用，桌面浏览器显示“请在微信中打开”属设计行为；固定二维码只编码 `/x/{publicCode}`。
 - 展项自有服务的展项机接口与密钥由展项自己决定，密钥只放工程外配置或环境变量，不进入网页、包、日志或证据；若使用 AndX 设备接口，其节点密钥同样只放工程外。
