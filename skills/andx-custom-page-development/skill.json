@@ -18,43 +18,43 @@
     {
       "id": "andx.page.project.inspect",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.contract.validate",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.test.run",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.package",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.deploy.preview",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.deploy.activate",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.qr.export",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
@@ -72,43 +72,43 @@
     {
       "id": "andx.page.evidence.pack",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     },
     {
       "id": "andx.page.access.directory",
       "required": false,
       "provider": "com.himind.andx-custom-page-tools",
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "id": "andx.page.workspace.bind",
       "required": false,
       "provider": "com.himind.andx-custom-page-tools",
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "id": "andx.page.workspace.resolve",
       "required": false,
       "provider": "com.himind.andx-custom-page-tools",
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "id": "andx.page.exhibit.create",
       "required": false,
       "provider": "com.himind.andx-custom-page-tools",
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "id": "andx.page.device.enrollment",
       "required": false,
       "provider": "com.himind.andx-custom-page-tools",
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "id": "andx.page.receipt.save",
       "required": false,
-      "min_version": "0.2.1",
+      "min_version": "0.2.2",
       "provider": "com.himind.andx-custom-page-tools"
     }
   ],
@@ -116,7 +116,7 @@
     {
       "plugin_id": "com.himind.andx-custom-page-tools",
       "required": true,
-      "min_version": "0.2.1"
+      "min_version": "0.2.2"
     },
     {
       "plugin_id": "com.himind.exhibit-development-tools",
@@ -140,3 +140,4 @@
     "github"
   ]
 }
+
