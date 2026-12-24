@@ -9,7 +9,7 @@
   "version": "0.5.0",
   "scope": "organization",
   "description": "使用任意静态 H5 或 MyriadBox Web 产物开发和交付 AndX 定制页，以及通过底座统一托管开发者自定义服务（svc）；遵循底座通用边界，业务能力归展项侧，基础设施归底座。",
-  "release_notes": "新增底座统一托管 svc 规则：开发者不碰 nginx/compose/宿主机端口/共享网络，经开发者 API 注册服务、受管密钥、不可变镜像版本与精确激活/回滚，入口 /svc/{serviceKey}/；补充自定义 H5 与 svc 并列关系、2026-12-21 欢迎屏迁移案例与验收项。",
+  "release_notes": "补充托管 svc 规则、自定义 H5 与 svc 协作方式及欢迎屏迁移验收。",
   "min_agent_version": "0.3.94",
   "supported_clients": [
     "agent-skills"
