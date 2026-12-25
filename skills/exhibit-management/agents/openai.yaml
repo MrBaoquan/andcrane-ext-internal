@@ -1,0 +1,4 @@
+interface:
+  display_name: "展项与项目管理"
+  short_description: "管理工作台展馆项目、展项台账、制作人员、需求流转与 SVN 工作区，严守 pid 与 R3 审批铁律"
+  default_prompt: "使用 $exhibit-management 查询或推进工作台的项目、展项、人员或需求任务，先解析真实实体 ID，严格遵守增量人员变更、需求乐观锁与 R3 审批边界。"

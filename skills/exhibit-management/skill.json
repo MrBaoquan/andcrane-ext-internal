@@ -1,0 +1,29 @@
+{
+  "id": "com.himind.skill.exhibit-management",
+  "name": "展项与项目管理",
+  "author": "马宝全",
+  "categories": [
+    "collaboration-delivery",
+    "software-engineering"
+  ],
+  "version": "0.1.0",
+  "distribution_targets": [
+    "workbench"
+  ],
+  "scope": "organization",
+  "description": "面向公司展馆项目、展项台账、制作与现场调试人员、需求流转与 SVN 工作区绑定的工作台项目管理协作规范与安全铁律。",
+  "release_notes": "0.1.0：沉淀项目/展项上下文解析、pid 铁律、人员增量与 R3 审批、需求乐观锁闭环与 SVN 检出规范。",
+  "min_agent_version": "0.3.94",
+  "supported_clients": [
+    "agent-skills"
+  ],
+  "capabilities": [],
+  "plugin_dependencies": [],
+  "risk_summary": "默认只读查询项目、展项、人员与需求；写入需核对 pid 与乐观锁 version，删除、解绑及全量人员替换属 R3 高风险且须显式审批。",
+  "contents": [
+    "skill.json",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/capabilities-and-rules.md"
+  ]
+}

@@ -82,6 +82,11 @@
       "type": "skill",
       "id": "com.himind.skill.unity-cn-en-localization",
       "path": "skills/unity-cn-en-localization"
+    },
+    {
+      "type": "skill",
+      "id": "com.himind.skill.exhibit-management",
+      "path": "skills/exhibit-management"
     }
   ]
 }
