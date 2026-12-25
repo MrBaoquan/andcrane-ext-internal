@@ -4,7 +4,7 @@
   "distribution_id": "mrbaoquan/himind-ext-projects",
   "channel": "stable",
   "catalog_id": "public",
-  "generation": "sync-62f8473278193ee9",
+  "generation": "sync-aa5d2ed94519fbd8",
   "plugins": [
     {
       "allow_disable": true,
@@ -252,6 +252,109 @@
     }
   ],
   "skills": [
+    {
+      "allow_disable": true,
+      "allow_uninstall": true,
+      "artifact_id": "github:skill/com.himind.skill.andx-custom-page-development@0.5.1:com.himind.skill.andx-custom-page-development-0.5.1.hmskill",
+      "artifact_sha256": "53fa9ca67f4f534451b352453722f3ae2c16efdf0bf06660efcb073e97ad0786",
+      "assignment": "optional",
+      "author_name": "马宝全",
+      "capability_ids": [
+        "andx.page.project.inspect",
+        "andx.page.contract.validate",
+        "andx.page.test.run",
+        "andx.page.package",
+        "andx.page.deploy.preview",
+        "andx.page.deploy.activate",
+        "andx.page.qr.export",
+        "exhibit.web.build",
+        "exhibit.web.experience.inspect",
+        "andx.page.evidence.pack",
+        "andx.page.access.directory",
+        "andx.page.workspace.bind",
+        "andx.page.workspace.resolve",
+        "andx.page.exhibit.create",
+        "andx.page.device.enrollment",
+        "andx.page.receipt.save"
+      ],
+      "categories": [
+        "software-engineering",
+        "testing-quality"
+      ],
+      "channel": "stable",
+      "dependencies": [
+        {
+          "kind": "plugin",
+          "id": "com.himind.andx-custom-page-tools",
+          "required": true,
+          "min_version": "0.2.3",
+          "version": "0.2.3",
+          "sha256": "fd81bb435090ba0eb17e273b482aaed459ea8b7c424fcce67ee8a8e69e242981",
+          "source": {
+            "kind": "github",
+            "id": "github:MrBaoquan/himind-ext-projects",
+            "repository": "MrBaoquan/himind-ext-projects",
+            "reference": "plugin/com.himind.andx-custom-page-tools@0.2.3",
+            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.3/com.himind.andx-custom-page-tools-0.2.3.hmpkg"
+          },
+          "pinned": true
+        },
+        {
+          "kind": "plugin",
+          "id": "com.himind.exhibit-development-tools",
+          "required": false,
+          "min_version": "0.6.0",
+          "version": "0.6.0",
+          "sha256": "",
+          "source": {
+            "kind": "",
+            "id": "",
+            "repository": "",
+            "reference": "",
+            "artifact_url": ""
+          },
+          "pinned": false
+        }
+      ],
+      "description": "使用任意静态 H5 或 MyriadBox Web 产物开发和交付 AndX 定制页，以及通过底座统一托管开发者自定义服务（svc）；遵循底座通用边界，业务能力归展项侧，基础设施归底座。",
+      "download_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/skill%2Fcom.himind.skill.andx-custom-page-development@0.5.1/com.himind.skill.andx-custom-page-development-0.5.1.hmskill",
+      "file_name": "com.himind.skill.andx-custom-page-development-0.5.1.hmskill",
+      "file_size": 25666,
+      "install_mode": "prompt",
+      "managed": false,
+      "management": "user_managed",
+      "min_agent_version": "0.3.94",
+      "name": "AndX 定制页开发助手",
+      "organization_reason": "",
+      "plugin_dependencies": [
+        {
+          "min_version": "0.2.3",
+          "plugin_id": "com.himind.andx-custom-page-tools",
+          "required": true
+        },
+        {
+          "min_version": "0.6.0",
+          "plugin_id": "com.himind.exhibit-development-tools",
+          "required": false
+        }
+      ],
+      "published_at": "2026-12-25T05:21:57Z",
+      "release_notes": "0.5.1：收敛底座通用边界与托管 svc 规范，锁定插件 0.2.3。",
+      "release_tag": "skill/com.himind.skill.andx-custom-page-development@0.5.1",
+      "risk_summary": "由本机安全导入个人开发凭证，按工程绑定上传候选与发布；不向模型、网页、设备或公共制品传递开发密钥。生产操作按任务明确授权与精确回执执行。",
+      "sha256": "53fa9ca67f4f534451b352453722f3ae2c16efdf0bf06660efcb073e97ad0786",
+      "signature": "pUxHlJ0MqeVThENhgaLynEeDB3jS03pcOEWqhhJlFu7IUST4FajSGfbdt12Skmp+i2qTviQrRTax5CrkFDIub9FORf1OPpaqLyoZN8ipfteXFwEMeP/lYHm2ZRGDw9h8+8qqocil3jREpCL6gLcGRKLBr2OFVCMfsdyCcu2nmQqbZlu7xwzfThaLrDaPRZ0M+RqOsaup/v7PIzgAnhCj1zSDEBkUvjvejhenGl89GLIhOGdIemnlNHIRLMXOdS0SOqEnIcGo8RZ5THHlqIhUiis6cxTreRnCTsmk8CVUalm9Le5G5LKI7Ki8sE7rLZKmktNCWzz9jP4q/GM3sgq0JnI5U68JulIZEI8dRr+EUqcd2dSEuuWEhphSwHcRJELXlFVZETAKGAiZRlMPbOA+xgZtWhb0rBjAhAVSQgSr9oAb/Q0vOebInm3TEPBgyUT8sPbgL+eZBWbjOE6il/lrE/UedZxRmS6HlqQJG4XwD/Q014xEpve+TNBlFwUvHSiI",
+      "signature_algorithm": "rsa-pss-sha256",
+      "signature_key_id": "himind-production-2026",
+      "skill_id": "com.himind.skill.andx-custom-page-development",
+      "source": "github",
+      "source_commit": "193ed486bf24feb8e06ea74018507a742df8bf7c",
+      "source_tree": "c39d9d541d60a80eab335cb957d25087d459654c",
+      "supported_clients": [
+        "agent-skills"
+      ],
+      "version": "0.5.1"
+    },
     {
       "allow_disable": true,
       "allow_uninstall": true,
