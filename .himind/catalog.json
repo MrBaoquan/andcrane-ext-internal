@@ -4,7 +4,7 @@
   "distribution_id": "mrbaoquan/himind-ext-projects",
   "channel": "stable",
   "catalog_id": "public",
-  "generation": "sync-aa5d2ed94519fbd8",
+  "generation": "sync-873c5e3a6d47254d",
   "plugins": [
     {
       "allow_disable": true,
@@ -284,36 +284,36 @@
       "channel": "stable",
       "dependencies": [
         {
-          "kind": "plugin",
           "id": "com.himind.andx-custom-page-tools",
-          "required": true,
+          "kind": "plugin",
           "min_version": "0.2.3",
-          "version": "0.2.3",
+          "pinned": true,
+          "required": true,
           "sha256": "fd81bb435090ba0eb17e273b482aaed459ea8b7c424fcce67ee8a8e69e242981",
           "source": {
-            "kind": "github",
+            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.3/com.himind.andx-custom-page-tools-0.2.3.hmpkg",
             "id": "github:MrBaoquan/himind-ext-projects",
-            "repository": "MrBaoquan/himind-ext-projects",
+            "kind": "github",
             "reference": "plugin/com.himind.andx-custom-page-tools@0.2.3",
-            "artifact_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/plugin%2Fcom.himind.andx-custom-page-tools@0.2.3/com.himind.andx-custom-page-tools-0.2.3.hmpkg"
+            "repository": "MrBaoquan/himind-ext-projects"
           },
-          "pinned": true
+          "version": "0.2.3"
         },
         {
-          "kind": "plugin",
           "id": "com.himind.exhibit-development-tools",
-          "required": false,
+          "kind": "plugin",
           "min_version": "0.6.0",
-          "version": "0.6.0",
+          "pinned": false,
+          "required": false,
           "sha256": "",
           "source": {
-            "kind": "",
+            "artifact_url": "",
             "id": "",
-            "repository": "",
+            "kind": "",
             "reference": "",
-            "artifact_url": ""
+            "repository": ""
           },
-          "pinned": false
+          "version": "0.6.0"
         }
       ],
       "description": "使用任意静态 H5 或 MyriadBox Web 产物开发和交付 AndX 定制页，以及通过底座统一托管开发者自定义服务（svc）；遵循底座通用边界，业务能力归展项侧，基础设施归底座。",
@@ -663,6 +663,48 @@
         "agent-skills"
       ],
       "version": "0.2.0"
+    },
+    {
+      "allow_disable": true,
+      "allow_uninstall": true,
+      "artifact_id": "github:skill/com.himind.skill.andx-platform-integration@0.3.0:com.himind.skill.andx-platform-integration-0.3.0.hmskill",
+      "artifact_sha256": "10de9285bb674c264a4f58fffc9f424b978524868f8cc8cdd7cdcd339d538327",
+      "assignment": "optional",
+      "author_name": "马宝全",
+      "capability_ids": [],
+      "categories": [
+        "software-engineering",
+        "testing-quality"
+      ],
+      "channel": "stable",
+      "dependencies": [],
+      "description": "识别已有工程的宿主与 AndX 能力，选择 SDK、BFF、Bridge 或宿主接入路径，并按版本与证据完成适配验收。",
+      "download_url": "https://github.com/MrBaoquan/himind-ext-projects/releases/download/skill%2Fcom.himind.skill.andx-platform-integration@0.3.0/com.himind.skill.andx-platform-integration-0.3.0.hmskill",
+      "file_name": "com.himind.skill.andx-platform-integration-0.3.0.hmskill",
+      "file_size": 18262,
+      "install_mode": "prompt",
+      "managed": false,
+      "management": "user_managed",
+      "min_agent_version": "0.3.94",
+      "name": "AndX 跨平台接入助手",
+      "organization_reason": "",
+      "plugin_dependencies": [],
+      "published_at": "2026-12-25T05:22:13Z",
+      "release_notes": "0.3.0：补充 OSS 直传模式、开箱联调沙箱、UNIHper 2.5.3 规范、媒体留存策略与文档直链。",
+      "release_tag": "skill/com.himind.skill.andx-platform-integration@0.3.0",
+      "risk_summary": "可在用户授权范围内修改消费工程的接入配置与适配代码，并运行本地测试、构建和调试；凭据仅由可信宿主或部署设施提供，生产激活、外部上传与硬件动作须按任务授权执行。",
+      "sha256": "10de9285bb674c264a4f58fffc9f424b978524868f8cc8cdd7cdcd339d538327",
+      "signature": "Hxl0EvEDDHRIZo8C4WZODi/oLFEPXWXjXu0AVUxEQEIpK3XMWzFOykuw5Es371zzKF37L/uuHXYeF9FGkW/w7RR3kchcCSLs+E8/sGCCLSoh1DIKtmnVG1B7O2rkfRHtYmAIQeWVRHzqq954VTzrHV7bpVGQKWlvYEJPDUFkM+dFzp/gGX5WOhPUOntHZ6t4K5B9UAXC6SvbGDzpb5c9jQ1MysGlSCbGoTcQnW0c4LVB97BgM3cbX0chPJA4zjqYFHQ7mWeDQiSGA3bxOZab7EOJH8v2IzcLtfH7h86OteORUjWUA1Rhdni2webOjWAYPOodKzeJVCUssR0FykDwR+qcXiMFKCLyxrpLpoXL8izDF1NPAdwvptCqoM3TcNdjsTxneobmTDsKl28dSam/SV9IJBYlCUKPgcQvLoC/nu7hqwqtdU/6kiMeSqxg3h5sX2nTunn8PZjq8ZPb0H0FyqDmQXO6DuvnKFovSmCVoMSBN8Q21zeA8+2EgKMRJ4S6",
+      "signature_algorithm": "rsa-pss-sha256",
+      "signature_key_id": "himind-production-2026",
+      "skill_id": "com.himind.skill.andx-platform-integration",
+      "source": "github",
+      "source_commit": "3d0f1199d87cc6752e7309ef2d4461807cea8de7",
+      "source_tree": "97ac5865bc7c4401f4c78877cd6140daca1cf686",
+      "supported_clients": [
+        "agent-skills"
+      ],
+      "version": "0.3.0"
     },
     {
       "allow_disable": true,
