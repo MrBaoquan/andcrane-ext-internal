@@ -395,7 +395,9 @@ const paymentEvents = []
 function finish(result) {
   if (finished) return
   finished = true
-  statusNode.textContent = result.ok ? 'Bridge 验证通过' : 'Bridge 验证失败'
+  if (statusNode) {
+    statusNode.textContent = result.ok ? 'Bridge 验证通过' : 'Bridge 验证失败'
+  }
   const detailNode = document.getElementById('detail')
   if (detailNode) {
     detailNode.textContent = result.ok
@@ -421,7 +423,7 @@ async function main() {
   bridge.start()
   const ready = await bridge.whenReady()
   const status = await bridge.getStatus()
-  const action = await bridge.requestAction('welcome.submit', { text: 'fixture' }, { idempotencyKey: 'fixture-action' })
+  const action = await bridge.requestAction('sample.submit', { text: 'fixture' }, { idempotencyKey: 'fixture-action' })
   const success = await bridge.requestPayment({ idempotencyKey: 'fixture-success' })
   const cancelled = await bridge.requestPayment({ idempotencyKey: 'fixture-cancel' })
   const revokeEvent = await Promise.race([
@@ -435,7 +437,7 @@ async function main() {
     handshake: typeof ready.bridgeSessionId === 'string' && ready.bridgeSessionId.length > 0,
     capabilityNegotiation,
     status: status.state === 'IDLE' && status.idle === true,
-    action: action.accepted === true && action.actionKey === 'welcome.submit',
+    action: action.accepted === true && action.actionKey === 'sample.submit',
     paymentSuccess: success.status === 'PAID' && success.orderNo === 'ORDER-1',
     paymentCancelled: cancelled.status === 'CANCELLED',
     stateEvent: stateEvents.some((snapshot) => snapshot.state === 'PLAYING' && snapshot.idle === false),

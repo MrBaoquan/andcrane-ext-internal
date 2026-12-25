@@ -6,14 +6,14 @@
     "software-engineering",
     "testing-quality"
   ],
-  "version": "0.2.2",
+  "version": "0.3.0",
   "distribution_targets": [
     "workbench",
     "github"
   ],
   "scope": "organization",
   "description": "识别已有工程的宿主与 AndX 能力，选择 SDK、BFF、Bridge 或宿主接入路径，并按版本与证据完成适配验收。",
-  "release_notes": "明确普通网页、定制页与 MyriadBox 的条件入口。",
+  "release_notes": "0.3.0：补充 OSS 直传模式、开箱联调沙箱、UNIHper 2.5.3 规范、媒体留存策略与文档直链。",
   "min_agent_version": "0.3.94",
   "supported_clients": [
     "agent-skills"

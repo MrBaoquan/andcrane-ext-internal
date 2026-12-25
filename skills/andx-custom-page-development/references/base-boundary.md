@@ -3,7 +3,7 @@
 ## 原则
 
 - **AndX 底座只提供通用能力**：Interaction Bridge、会话/身份、定制页托管与部署、已登记的通用 Page Action、`receive-upload` 反向上传、设备 HMAC/心跳、AIP、媒体、通知等。通用能力不包含任何具体展项的名称、字段、文案、时长或业务状态机。
-- **业务能力由展项自己决策与承载**：排队规则、限额、展示时长、回执/撤回、审核、照片生命周期、业务文案与状态机属于展项业务，应放在展项自己的服务、展项机或展项自有页面中，不得写成 `welcome.*` 这类展项专属 Action、专属表或专属设备路由塞进 AndX core。
+- **业务能力由展项自己决策与承载**：排队规则、限额、展示时长、回执/撤回、审核、照片生命周期、业务文案与状态机属于展项业务，应放在展项自己的服务、展项机或展项自有页面中，不得写成展项专属 Action、专属表或专属设备路由塞进 AndX core。
 - **禁止为单个展项修改底座**：不得在 AndX 服务端新增展项专属的 `ACTION_DEFINITIONS` 分支、实体/迁移、控制器或硬编码服务注入；定制页受限于宿主的约束不是往底座加业务的理由。
 - **基础设施归底座**：开发者不得手写/修改 AndX 的 nginx、compose、宿主机端口或共享网络（`andx_default`）。需要独立入口时使用底座统一托管的**开发者自定义服务（svc）**，由底座分配 `/svc/{serviceKey}/` 并管理反代、Cookie 作用域、密钥注入与容器生命周期。
 
@@ -46,23 +46,25 @@
    - 只是“手机上传图片/视频给展项机”→ 用通用 `receive-upload` 反向上传：展项机用节点鉴权创建上传会话、展示二维码（使用服务端返回的 `uploadUrl`，保持当前环境域名，不拼接生产地址），手机在小程序/H5 上传，展项机轮询 `GET /api/edge/receive-upload-sessions/:sessionId` 并在 `COMPLETED` 后下载 `media.downloadUrl`；点取消用 `DELETE`。不涉及任何展项专属代码。
    - 需要展项机可控的通用排队/任务下发可评估 AIP/Edge 通用协议；不要临时造专属接口。
 2. **通用能力覆盖不了业务（排队位置、展示时长、回执、撤回、状态页等）→ 在展项侧自建业务服务**：
-   - 服务放在展项工作区内（如 `欢迎屏/service/`），零依赖或使用项目自己维护的依赖。
+   - 服务放在展项工作区内（如 `<exhibit>/service/`），零依赖或使用项目自己维护的依赖。
    - 手机页可复用展项页面资产，但直接同源调用展项服务 HTTP（Cookie 会话），不依赖 AndX 宿主或 Bridge；页面照片本地解码/压缩后再上传。
    - 展项机（Godot 等）与展项服务之间用独立密钥（环境变量/工程外配置注入），不读取 AndX 开发者密钥或节点密钥。
    - 照片按业务规则临时保存、终态立即删除；证据不含密钥/token/Cookie。
 3. **只有确认是跨展项通用能力**（与具体展项字段/文案/时长无关）时，才可以修改 AndX 底座：先写通用能力设计与验收标准，再实现、测试、单独评审、发布与回滚；不得夹带某个展项的专属逻辑或命名。
 
-## 教训案例：2026-12-17 欢迎屏底座回滚
+## 反模式与标准回滚参考（通用规范）
 
-- **错误做法**：为了让手机定制页调用 `welcome.avatar.submit` / `welcome.task.status` / `welcome.task.withdraw`，在 AndX 底座新增了 `welcome_avatar_task` 表（迁移 `AddWelcomeAvatarTask1747000000048`）、`WelcomeAvatarService`、`WelcomeAvatarEdgeController`（`/api/edge/welcome-avatar/*`）以及 `ACTION_DEFINITIONS` 分支并部署上线。这属于为单个项目定制底座，违背通用原则。
-- **回滚处理（决策 A）**：
+- **典型反模式**：
+  1. 为了让单个展项的手机定制页调用自定义业务动作，在 AndX 底座新增展项专属表、专属服务、专属 `/api/edge/<exhibit>/*` 路由或 `ACTION_DEFINITIONS` 分支；
+  2. 为展项服务手工修改 AndX 容器 nginx 反代配置、宿主机端口或手写 compose 接入共享网络 `andx_default`。
+- **误改底座后的标准回滚步骤**：
   1. 备份数据库（`mysqldump` + `gzip -t`）；
-  2. 用带迁移入口的镜像执行 `node dist/migrate.js revert` 回退 `AddWelcomeAvatarTask1747000000048`（表被删除，migrations 表恢复上一版本）；
-  3. `docker tag andx-api:rollback-... andx-api:latest` 恢复旧镜像，用 compose 覆盖只改 `api.image` 的 rollback 文件 `up -d --no-deps --no-build api`，轮询 healthy + `/api/health` 200；
-  4. 删除自定义镜像 tag（`docker rmi andx-api:<custom>`）、删除 release 下的 bundle 与自定义 compose，保留 `ROLLED_BACK.md`、数据库备份与 rollback compose；
-  5. 验证被撤下的设备路由返回 404；
-  6. 本地 AndX 工作区 `git checkout` 还原三个交互文件、删除新增的 welcome 文件，重跑 `npm run typecheck`、相关 spec、`npm run build`，确认 `server/src` 与 `dist` 无定制残留；保留的只有既有通用改动。
-- **业务迁移**：欢迎屏自建 `欢迎屏/service/`（展项头像服务：手机同源 Cookie API + 手机页 + 大屏 `x-screen-key` 心跳/领取/回执），Godot 客户端改为 `scripts/screen_task_client.gd`，二维码不再内置而由工程外配置 `qrImage` 注入。该服务先以独立容器部署在 KR_ECS，但当时手工改了 AndX 容器 nginx（`/welcome/` 反代）并手写 compose 接入共享网络 `andx_default`——这同样属于开发者越权动底座基础设施。2026-12-21 按“底座统一管理规则”整改：底座新增通用 `custom-service` 模块（服务注册/受管密钥/不可变镜像版本/精确激活回滚/隔离容器/受管 nginx `/svc/{serviceKey}/`，无任何欢迎屏专属逻辑），欢迎屏作为普通租户 `serviceKey=welcome` 迁到 `https://andx.andcrane.com/svc/welcome/`；手工容器与手工 nginx 配置全部撤除（旧 `/welcome/` 404，Cookie 作用域收敛 `Path=/svc/welcome/`），线上真实 HTTPS + 真实 Godot 主场景 + Edge 端到端 22/22 通过。业务归展项侧、基础设施归底座，都不需要为单个展项改通用底座业务代码。
+  2. 使用带迁移入口的镜像执行 `node dist/migrate.js revert` 回退新增的专属迁移；
+  3. 恢复旧镜像 tag（`docker tag andx-api:rollback-... andx-api:latest`），通过 compose 覆盖文件 `up -d --no-deps --no-build api`，轮询 `healthy` 与 `/api/health` `200`；
+  4. 删除自定义镜像 tag 与废弃的 compose 文件，保留回滚记录与数据库备份；
+  5. 验证被撤下的专属设备路由与旧手工反代路径均已返回 `404`；
+  6. 在本地工作区清理残留源码并重跑 `typecheck`、相关 spec 与 `build`，确认 `server/src` 与 `dist` 无展项定制残留。
+- **正确迁出方式**：业务服务作为普通租户 `serviceKey=<service-key>` 通过底座通用 `custom-service` 模块托管到 `https://<域名>/svc/<service-key>/`（手机页同源 Cookie API + 展项机独立密钥接口），基础设施与业务彻底解耦。
 - **记录要求**：被回滚的旧证据目录要加“已回滚/历史方案”标注，并新建证据目录记录新方案，避免后来者把历史冒烟当现行状态。
 
 ## 展项自建业务服务的验收顺序

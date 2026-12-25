@@ -33,16 +33,16 @@
 
 ## 底座边界与回滚
 
-- 发现有人往 AndX 底座加了展项专属 Action / 表 / 路由（例如 2026-12-17 的 `welcome.*`、`welcome_avatar_task`、`/api/edge/welcome-avatar/*`）：按 [base-boundary.md](base-boundary.md) 回滚——备份数据库 → `migrate.js revert` 回退专属迁移并删表 → `docker tag` 恢复旧镜像为 `andx-api:latest` → rollback compose `up -d --no-deps --no-build api` → 等 healthy + `/api/health` 200 → 删除自定义镜像 tag 与 bundle → 验证专属路由 404 → 本地 checkout/删除定制文件并重跑 typecheck/测试/build → 旧证据标注“已回滚”，新方案单列证据。
-- 错误做法信号：`ACTION_DEFINITIONS` 里出现具体展项命名的 `actionKey`；新增的表/字段直接对应某个展项的业务字段（头像尺寸、展示秒数等）；控制器路由带展项业务名；为了页面能调用而注入 `WelcomeAvatarService` 之类专属 provider。出现这些应立即停下改方案。
-- 正确替代：先看既有通用能力（`receive-upload` 反向上传、通用 `starlight.*`、AIP 等）；覆盖不了就在展项侧自建服务与页面（参考 `欢迎屏/service/`），展项机对接展项服务并用工程外配置注入独立密钥。
+- 发现有人往 AndX 底座加了展项专属 Action / 表 / 路由：按 [base-boundary.md](base-boundary.md) 回滚——备份数据库 → `migrate.js revert` 回退专属迁移并删表 → `docker tag` 恢复旧镜像为 `andx-api:latest` → rollback compose `up -d --no-deps --no-build api` → 等 healthy + `/api/health` 200 → 删除自定义镜像 tag 与 bundle → 验证专属路由 404 → 本地 checkout/删除定制文件并重跑 typecheck/测试/build → 旧证据标注“已回滚”，新方案单列证据。
+- 错误做法信号：`ACTION_DEFINITIONS` 里出现具体展项命名的 `actionKey`；新增的表/字段直接对应某个展项的业务字段（如展示秒数、排队上限等）；控制器路由带展项业务名；为了页面能调用而在底座注入展项专属 Service provider。出现这些应立即停下改方案。
+- 正确替代：先看既有通用能力（`receive-upload` 反向上传、通用 `starlight.*`、AIP 等）；覆盖不了就在展项侧自建服务与页面（`<exhibit>/service/`），并通过底座 `custom-service` 托管至 `/svc/{serviceKey}/`，展项机对接展项服务并用工程外配置注入独立密钥。
 - 迁移/发布通用注意：旧镜像 `dist/` 可能没有 `migrate.js`（需要把通用迁移入口编进新 dist）；compose 覆盖用 `--profile full run --rm --no-deps --entrypoint node api dist/migrate.js run`；SSH 传 bash 脚本需无 BOM + LF，否则报 `﻿: command not found`；MySQL 字符串用单引号、join 列加表别名；生产冒烟数据（Redis `andx:interaction:web-session:<sha256(token)>`、测试表行、临时脚本）必须清理。
 - 测试偶发 `Hook timed out in 10000ms`：并发/首轮 transform 慢导致，重跑全套确认与本次改动无关后再继续。
 
 ## 展项自建业务服务
 
 - 手机页打不开 / 循环“正在连接”：检查展项服务进程与端口、`baseUrl`、HTTPS 证书；页面与 API 必须同源（Cookie 会话 `HttpOnly; SameSite=Lax`，反代需转发 `X-Forwarded-Proto: https` 才会带 `Secure`）。
-- 大屏客户端一直离线：检查心跳请求头 `x-screen-key` 是否与 `WELCOME_SCREEN_KEY` 一致、时间/网络是否可达；查看服务端 401。
+- 展项机客户端一直离线：检查心跳请求头与服务端受管环境变量（如 `x-screen-key`）是否一致、时间/网络是否可达；查看服务端 401。
 - 手机一直排队不展示：确认大屏客户端已配置 `baseUrl`/`screenKey`/`qrImage` 且心跳在线、轮询 claim 正常；排队 10 分钟会过期并清理照片。
 - 展示后手机没变化：大屏需在展示结束后调用 complete；客户端网络错误有限重试，400/404/409 表示任务已撤回/过期/终态，应停止重试并继续轮询。
 - 照片/隐私：照片只存活跃任务临时文件（`data/photos/`），完成/撤回/过期立即删除；`state.json` 不能包含照片 base64；`data/` 不提交、不打包进证据。

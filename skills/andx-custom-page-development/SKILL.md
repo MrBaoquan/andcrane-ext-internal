@@ -72,9 +72,9 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 ## 底座通用边界（重要）
 
 - **底座通用**：Interaction Bridge、会话/身份、定制页托管与部署、已登记的通用 Page Action、`receive-upload` 反向上传、设备 HMAC/心跳、AIP/媒体、**自定义服务（svc）托管（`custom-service`：注册、受管密钥、不可变镜像版本、精确激活/回滚/停止、隔离容器、受管 nginx `/svc/{serviceKey}/`）**等。
-- **业务归展项**：排队规则、限额、展示时长、状态机、回执/撤回、照片生命周期、业务文案与页面由展项自建服务/展项机/展项页面承载（参考案例 `欢迎屏/service/`：作为 `serviceKey=welcome` 的普通租户由底座托管在 `https://andx.andcrane.com/svc/welcome/`，手机页同源 HTTP + `x-screen-key` 展项机接口，不依赖 AndX 定制代码，也不手写 nginx/compose）。
+- **业务归展项**：排队规则、限额、展示时长、状态机、回执/撤回、照片生命周期、业务文案与页面由展项自建服务/展项机/展项页面承载（参考通用模式：展项自有服务作为普通租户 `serviceKey=<service-key>` 由底座托管在 `https://<域名>/svc/<service-key>/`，手机页同源 HTTP + 展项机独立密钥接口，不依赖 AndX 定制代码，也不手写 nginx/compose）。
 - **禁止**为单个展项在 AndX core 增加专属 `ACTION_DEFINITIONS` 分支、实体/迁移、控制器或服务注入；定制页受宿主能力限制不是往底座塞业务的理由。
-- **教训**：2026-12-17 曾把欢迎屏 `welcome.*` 动作、`welcome_avatar_task` 表与 `/api/edge/welcome-avatar/*` 写进底座并上线，随后按决策 A 全部回滚；之后展项服务上线时又手工改了 AndX 容器 nginx（`/welcome/` 反代）并手写 compose 接入 `andx_default`，2026-12-21 按“底座统一管理规则”整改为通用 `custom-service` 托管并撤除手工配置（旧 `/welcome/` 404）。完整回滚/整改步骤、svc 开发者流程与“确需通用能力”发布注意见 [base-boundary.md](references/base-boundary.md)。
+- **架构红线**：不要把单个展项的专属动作、专属数据表或设备路由写进 AndX 底座，也不要手工修改底座容器的 nginx 反代、compose 或共享网络 `andx_default`。任何需要独立后端与公网入口的展项服务，统一走底座 `custom-service` 托管（`/svc/{serviceKey}/`）。完整决策顺序、回滚规范与 svc 开发者流程见 [base-boundary.md](references/base-boundary.md)。
 
 ## 线上接入要点（实测踩坑）
 
@@ -83,7 +83,7 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 3. **隔离预览不等于业务通过**：官方隔离预览授予 Bridge 能力，但 `requestAction` 固定返回 `ACTION_NOT_ALLOWED`（防止预览产生真实副作用）；页面应展示明确失败提示并停留原页。业务验收必须用真实微信会话或展项自有服务的真实端到端测试；如果页面依赖的自定义业务动作需要往底座加专属代码，停下来按 [base-boundary.md](references/base-boundary.md) 改用通用能力或展项侧服务。
 4. **`/x/{publicCode}` 仅微信内可用**：桌面浏览器打开会显示“请在微信中打开”（并产生一次未走微信 OAuth 的 401 响应），这是设计行为；固定二维码编码 `/x/{publicCode}`，不要编码静态版本 URL。
 5. **凭证安全**：官方工具流程要求通过 `himind.credential-import.v1` 安全导入开发者接入 JSON，Agent 只持有 `credential_ref`。若当前会话无法完成安全导入，只有在用户明确提供凭证并授权后才可直接使用 AndX 开发者 API；凭证仅存本机私有目录，不进入工作区、日志、候选包或证据，生产激活必须由用户确认精确版本与 SHA。
-6. **svc 入口与旧手工入口**：底座托管服务的固定入口是 `https://<域名>/svc/{serviceKey}/`（`/svc/{serviceKey}` 301 补斜杠）；上线验收检查页面/资产/健康检查 200、Cookie `Path=/svc/{serviceKey}/`、旧手工路径（如 `/welcome/`）已 404。开发者 API 路径为 `/api/developer/projects/{projectId}/services`，激活必须提交精确 `expectedImageId`，回滚提交最新 `expectedActivationId`；不得直接改底座 nginx/compose。
+6. **svc 入口与旧手工入口**：底座托管服务的固定入口是 `https://<域名>/svc/{serviceKey}/`（`/svc/{serviceKey}` 301 补斜杠）；上线验收检查页面/资产/健康检查 200、Cookie `Path=/svc/{serviceKey}/`、已废弃的手工反代路径（若曾存在）已 404。开发者 API 路径为 `/api/developer/projects/{projectId}/services`，激活必须提交精确 `expectedImageId`，回滚提交最新 `expectedActivationId`；不得直接改底座 nginx/compose。
 7. **测试工具边界**：`andx.page.test.run` 的注入夹具依赖页面 `#status` / `#detail` 节点，业务页面可能等待超时；把它记录为工具限制，不伪造通过，改用自有真实 Edge/Playwright 流程测试 + 生产冒烟。
 
 ## 测试与验真
@@ -147,8 +147,8 @@ Bridge 能力、握手和安全边界见 [bridge-contract.md](references/bridge-
 
 MyriadBox 构建的已知启动包装由检查工具写入独立内容寻址适配目录，原始构建不变；仅移除平台生成的启动包装。业务仍依赖宿主、父目录资源或未知内联脚本时拒绝交付，需要显式移植。SDK 默认从工程及父级 node_modules 查找。Workflow 统一开发入口，构建来源只选一次，默认止于预览；发布说明有默认值。
 
-0.5.0 更新：新增**底座统一托管的开发者自定义服务（svc）**规则与 `custom-service` 开发者流程（`/svc/{serviceKey}/`、受管密钥/不可变镜像版本/精确激活回滚、隔离容器与命名卷、`proxy_cookie_path` 收敛 Cookie 作用域）；明确**开发者不碰 nginx/compose/宿主机端口/共享网络**，基础设施由底座统一管理。记录 2026-12-21 欢迎屏从手工 `/welcome/` 反代迁移到 `/svc/welcome/`（旧入口 404，线上端到端 22/22）。保留：自定义 H5 与 svc 并列关系、底座通用边界、dev API `pageKey=exhibit-{id}`、sandbox opaque origin 的 CORS 要求、隔离预览停用 Action、`/x/` 仅微信、`andx.page.test.run` 夹具限制。workflow 的 `min_version: 0.2.0` 兼容 0.5.0。
+0.5.0 更新：新增**底座统一托管的开发者自定义服务（svc）**规则与 `custom-service` 开发者流程（`/svc/{serviceKey}/`、受管密钥/不可变镜像版本/精确激活回滚、隔离容器与命名卷、`proxy_cookie_path` 收敛 Cookie 作用域）；明确**开发者不碰 nginx/compose/宿主机端口/共享网络**，基础设施由底座统一管理。保留：自定义 H5 与 svc 并列关系、底座通用边界、dev API `pageKey=exhibit-{id}`、sandbox opaque origin 的 CORS 要求、隔离预览停用 Action、`/x/` 仅微信、`andx.page.test.run` 夹具说明。workflow 的 `min_version: 0.2.0` 兼容 0.5.0。
 
-0.4.0 更正：0.3.0 中“把新业务 Action、实体/迁移、设备领取回执接口加到 AndX 底座”的指引已废弃并删除（`server-page-actions.md` 已移除），改为 [base-boundary.md](references/base-boundary.md)：底座只做通用能力，业务由展项侧自建服务承载；附 2026-12-17 欢迎屏底座回滚记录、`receive-upload` 等通用能力用法与展项服务验收顺序。另保留：dev API `pageKey=exhibit-{id}`、sandbox opaque origin 的 CORS 要求、隔离预览停用 Action、`/x/` 仅微信、`andx.page.test.run` 夹具限制。workflow 的 `min_version: 0.2.0` 兼容 0.4.0。
+0.4.0 更正：早期“把新业务 Action、实体/迁移、设备领取回执接口加到 AndX 底座”的指引已废弃并删除，改为 [base-boundary.md](references/base-boundary.md)：底座只做通用能力，业务由展项侧自建服务承载；提供通用回滚规范、`receive-upload` 等通用能力用法与展项服务验收顺序。另保留：dev API `pageKey=exhibit-{id}`、sandbox opaque origin 的 CORS 要求、隔离预览停用 Action、`/x/` 仅微信、`andx.page.test.run` 夹具说明。workflow 的 `min_version: 0.2.0` 兼容 0.4.0。
 
 确定性工具自动登记候选/Bridge/部署/证据回执；规格与候选验收报告经 andx.page.receipt.save 登记，发布回执只能来自真实 API。

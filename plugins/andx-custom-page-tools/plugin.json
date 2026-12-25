@@ -7,8 +7,8 @@
     "testing-quality"
   ],
   "description": "校验、测试、打包和部署 AndX 定制页静态产物。",
-  "release_notes": "0.2.1：声明 HiMind 托管存储布局，兼容 managed-v1。",
-  "version": "0.2.2",
+  "release_notes": "0.2.3：完善 Bridge 测试夹具节点空安全与通用动作标识，兼容 managed-v1。",
+  "version": "0.2.3",
   "entry": "bin/andx-custom-page-tools.exe",
   "runtime": "process-jsonrpc-stdio",
   "storage": "managed-v1",

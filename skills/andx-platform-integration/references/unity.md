@@ -1,15 +1,17 @@
 # Unity 与 UNIHper
 
-> 状态：active ｜ 最后更新：2026-11-24 ｜ 负责人：AndX 维护者
+> 状态：active ｜ 最后更新：2026-12-25 ｜ 负责人：AndX 维护者
 
 ## 版本与初始化
 
-读取 ProjectSettings/ProjectVersion.txt、Packages/manifest.json、packages-lock.json，定位实际 `com.parful.andx`。检查 UNIHper、IOToolkit、UniRx 及 asmdef/version define。读包 README、Documentation~/usage.md 和公开类型，不修改包缓存或用升级引擎代替修复。
+读取 ProjectSettings/ProjectVersion.txt、Packages/manifest.json、packages-lock.json，定位实际 `com.parful.andx`（推荐 `>= 2.5.3`）。检查 UNIHper、IOToolkit、UniRx 及 asmdef/version define（`2.5.3` 已修复 `versionDefines` 锁死 `1.25.1108` 导致旧版 `com.parful.unihper@1.25.811` 跳过编译的问题，并将 `AppPath.Auto` 改为通用 `AppPath.StreamingDir`）。读包 README、Documentation~/usage.md 和公开类型，不修改包缓存或用升级引擎代替修复。
 
-- 独立工程按该包公开入口初始化一次；明确 Direct/Edge/Auto 配置，报告实际解析结果的脱敏摘要，Auto 不代表连接必成功。
-- UNIHper 工程配合 `unihper-unity-development`。当前实现由 AndXUNIHperSettings 加载时初始化；业务不再 Init，配置/资源就绪后调用，不在过早 Awake 读取配置。
-- 配置目录以实际序列化属性及平台为准，不把桌面 StreamingAssets 路径套到 Android/WebGL；重载使用该版本公开桥接入口。
-- 凭据与 NodeId 配套，但由部署设施注入。真实密钥不得进入 XML 模板、StreamingAssets 制品、截图、交接 CSV、源码和日志。
+- **UNIHper 工程禁止手动调用 `AndX.Config.InitLocal()`**：`InitLocal()` 属于核心层纯内存初始化，不会生成 `AndX.xml`；若在加载前调用会触发幂等跳过 `AndX.xml`，若在加载后调用会覆盖 `AndX.xml`。UNIHper 工程必须完全交由 `AndXUNIHperSettings` 自动加载与初始化。
+- 独立工程（无 UNIHper）按该包公开入口初始化一次；明确 `Direct`/`Edge`/`OssDirect`/`Auto` 配置，报告实际解析结果的脱敏摘要，Auto 不代表连接必成功。
+- **开箱即用联调沙箱**：`com.parful.andx@2.5.3` 默认 `UseSandboxFallback = true`，`AndX.xml` 为空时自动连入 `https://andx.andcrane.com`（`SANDBOX-DEMO-NODE`, `ExhibitId=1`）；正式交付只需覆盖 `AndX.xml`。
+- **纯阿里云 OSS 直传（`AccessMode="OssDirect"`）**：仅适用于免费媒体上传出码；通过 `OssConfig="andx-oss-v1:..."` 密文配置（仅允许单前缀 `oss:PutObject` 最小权限 RAM 子账号），切回 AndX 后端只需替换 `AndX.xml`。
+- 配置目录以实际序列化属性及平台为准（桌面/Editor 为 `StreamingAssets/Configs/AndX.xml`，WebGL 为 `PersistentDir`）；重载使用该版本公开桥接入口。
+- 正式凭据与 NodeId 配套，由部署设施注入。真实生产密钥不得进入 XML 模板、StreamingAssets 制品、截图、交接 CSV、源码和日志。
 
 ## 按能力适配
 

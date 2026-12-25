@@ -58,8 +58,21 @@ description: 识别已有工程的宿主与 AndX 能力，选择 SDK、BFF、Bri
 
 输出：路径依据、修改文件、版本与源码状态、命令结果、证据和待验项。对每个平台＋能力分别报告设计依据、实现存在性、契约测试、真实服务联调、目标设备实测，各项使用通过/失败/待验/不适用并附理由。编译成功不等于真机通过，历史报告不等于当前复验，平台声明不等于全部能力支持。
 
-## 当前接入版本
+## 当前接入版本与最新策略（0.3.0）
 
-本流程最低 HiMind Agent 0.3.94、AndX 定制页工具 0.2.1（含 `storage: managed-v1` 声明；0.2.0 在要求该声明的 Agent 上无法加载）。授权展项目录按 `nextCursor` 继续查询，向目录能力传入 `after_id`，不要把第一页当作全部展项。原生 AI 页面在粘贴阶段本机导入，随后按当前任务工程明确绑定；不使用共享全局展项。
+- **最低环境**：HiMind Agent `0.3.94`、AndX 定制页工具 `0.2.1`（含 `storage: managed-v1`）、Unity SDK `com.parful.andx@2.5.3`（内网 UPM 源 `http://upm.andcrane.com:4873`）、边缘网关 `com.himind.andx-edge@1.0.1`。
+- **文档与下载入口**：HiMind 产品文档 `https://himind.andcrane.com/docs/andx`（支持免跳转直链下载最新 `AndXEdge` 安装包）。
+- **开箱即用联调沙箱**：
+  - `com.parful.andx@2.5.3` 在 `AndX.xml` 为空时默认自动回退连入 `https://andx.andcrane.com`（`SANDBOX-DEMO-NODE`, `ExhibitId=1`），研发零等待跑通；交付现场只需替换 `AndX.xml`。
+  - `AndXEdge@1.0.1` 首次启动默认加载 Relay 沙箱预设，并内置 Hub 沙箱预设（`SANDBOX-HUB-NODE`, `ExhibitId=1`）。
+- **纯阿里云 OSS 无后端模式（`AccessMode="OssDirect"`）**：
+  - 仅适用于「免费媒体上传 & 扫码保存」场景；扫码收图、付费/退款、付费下载、AI 与 AIP 实时控制仍须走 AndX 后端。
+  - 配置统一使用 `andx-oss-v1:...` 密文（`OssDirectCredentialCodec.Encrypt` 生成），配合单桶单前缀仅 `oss:PutObject` 的最小权限 RAM 子账号（如沙箱 `andx-sandbox-putonly` 锁死 `andx-disk/sandbox/*` + 1 天 Lifecycle 自动过期），**严禁把拥有全桶或 `Delete/List` 权限的密钥下发客户端**。
+- **服务端存储与留存策略（`andx-disk`）**：
+  - 服务端内部流量走杭州免流量内网端点 `oss-cn-hangzhou-internal.aliyuncs.com`，对外预签名 URL 走 `oss-cn-hangzhou.aliyuncs.com`。
+  - 新上传路径统一为 `{tenantId}/{exhibitCode}/{type}/{yyyyMM}/{uuid}{ext}` 纯 ASCII 日期分片格式，规避中文文件名双重编码风险。
+  - 留存期通过配置中心 `media.retentionDays`（`global` → `tenant` → `exhibit`，`0`=永久保留）动态管理，由 `MediaRetentionService` 定时清理超期对象并软标记 `status = 0`。
+
+本流程授权展项目录按 `nextCursor` 继续查询，向目录能力传入 `after_id`，不要把第一页当作全部展项。原生 AI 页面在粘贴阶段本机导入，随后按当前任务工程明确绑定；不使用共享全局展项。
 
 后台复制 JSON 保留通用 `importProtocol: "himind.credential-import.v1"` 与 `extensionId`。工作台只做通用信封预分类，普通云端聊天不依赖本机安全导入；命中信封且本机不可用或验证失败时禁止保存/发送原文。秘密由本机通用设施保管，AndX 身份/目录/目标/发布由扩展与服务端解释；工作台账号认证及本机操作票据与 AndX 开发密钥相互独立。仅支持声明可识别的入口，不保证任意自由文本、编码、附件或外部客户端历史。
