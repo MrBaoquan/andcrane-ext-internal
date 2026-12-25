@@ -1,4 +1,0 @@
-interface:
-  display_name: "AndX 定制页开发助手"
-  short_description: "开发、测试并部署 AndX 定制页，遵循底座通用边界（业务归展项侧）"
-  default_prompt: "使用 $andx-custom-page-development 选择 MyriadBox Web 或已有静态产物作为 source_root，先校验 Bridge 契约和静态包并运行真实 SDK 测试。AndX 底座只做通用能力：不要为单个展项在底座新增专属 Page Action、表或设备路由；需要业务能力时先复用底座通用能力（如 receive-upload），覆盖不了就在展项侧自建服务与页面（见 references/base-boundary.md）。预览部署只使用外部 Profile 名称，生产激活必须人工批准精确版本与 SHA。"

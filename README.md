@@ -1,6 +1,6 @@
 # HiMind Agent 行业与项目扩展
 
-这里维护展馆小程序、展项、AndX 与行业工具。展馆参数、平台契约、内网分发细节和验收证据归本仓。可跨行业复用的工具、方法及专家归 [通用扩展源](https://github.com/MrBaoquan/himind-extensions)。
+这里维护展馆小程序、展项、AndX 与行业工具。展馆参数、平台契约、内网分发细节和验收证据归本仓。可跨行业复用的工具、方法及专家归 [通用扩展源](https://github.com/MrBaoquan/himind-ext-core)。
 
 开发时由本仓引用通用源，在 Agent 中复用已激活并满足版本要求的依赖。更新微信通用步骤或展项共享阶段后，从通用源运行 `node tools/align-workflows.mjs` 检查差异。确认变更后加 `--write` 更新派生内容，并分别构建受影响的工作流。
 
@@ -26,7 +26,7 @@
 
 ## 在 Agent 里安装
 
-1. 打开「能力 → 来源管理」，添加 GitHub 来源 `MrBaoquan/himind-ext-projects`；
+1. 打开「能力 → 来源管理」，添加 GitHub 来源 `MrBaoquan/andcrane-ext-internal`；
 2. 在「能力 → 市场」里安装工作流，或在「工作流」里直接启动。
 
 来源带 `.himind/catalog.json`，Agent 可以据此检查更新；本仓发布带 RSA-PSS/SHA-256
@@ -53,7 +53,7 @@ $env:HIMIND_EXTENSION_SIGNING_PRIVATE_KEY_PATH = "$env:LOCALAPPDATA\HiMind\signi
 ./tools/release/publish-extension.ps1 `
   -Kind workflow `
   -ExtensionPath workflows/wx-venue-upload `
-  -Repository MrBaoquan/himind-ext-projects `
+  -Repository MrBaoquan/andcrane-ext-internal `
   -AgentExecutable F:\WebProjects\项目看板\himind-agent\target\release\himind-agent.exe `
   -AgentProfile development
 ```

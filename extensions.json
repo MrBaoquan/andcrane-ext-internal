@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "repository": "https://github.com/MrBaoquan/himind-ext-projects.git",
-  "distribution_id": "mrbaoquan/himind-ext-projects",
+  "repository": "https://github.com/MrBaoquan/andcrane-ext-internal.git",
+  "distribution_id": "mrbaoquan/andcrane-ext-internal",
   "channel": "stable",
   "catalog_id": "public",
   "default_distribution_targets": [
@@ -10,7 +10,8 @@
   ],
   "default_branch": "main",
   "dependency_catalogs": [
-    "../himind-extensions/.himind/catalog.json"
+    "../himind-extensions/.himind/catalog.json",
+    "../himind-ext-products/.himind/catalog.json"
   ],
   "extensions": [
     {
@@ -55,38 +56,28 @@
     },
     {
       "type": "skill",
-      "id": "com.himind.skill.krpano-tour-assistant",
-      "path": "skills/krpano-tour-assistant"
+      "id": "com.himind.skill.exhibit-experience",
+      "path": "skills/exhibit-experience"
     },
     {
-      "type": "plugin",
-      "id": "com.himind.andx-custom-page-tools",
-      "path": "plugins/andx-custom-page-tools"
-    },
-    {
-      "type": "skill",
-      "id": "com.himind.skill.andx-custom-page-development",
-      "path": "skills/andx-custom-page-development"
-    },
-    {
-      "type": "workflow",
-      "id": "com.himind.workflow.andx-custom-page-delivery",
-      "path": "workflows/andx-custom-page-delivery"
-    },
-    {
-      "type": "skill",
-      "id": "com.himind.skill.andx-platform-integration",
-      "path": "skills/andx-platform-integration"
-    },
-    {
-      "type": "skill",
-      "id": "com.himind.skill.unity-cn-en-localization",
-      "path": "skills/unity-cn-en-localization"
+      "type": "expert",
+      "id": "com.himind.expert.exhibit-experience-designer",
+      "path": "experts/exhibit-experience-designer"
     },
     {
       "type": "skill",
       "id": "com.himind.skill.exhibit-management",
       "path": "skills/exhibit-management"
+    },
+    {
+      "type": "skill",
+      "id": "com.himind.skill.krpano-tour-assistant",
+      "path": "skills/krpano-tour-assistant"
+    },
+    {
+      "type": "skill",
+      "id": "com.himind.skill.unity-cn-en-localization",
+      "path": "skills/unity-cn-en-localization"
     }
   ]
 }
