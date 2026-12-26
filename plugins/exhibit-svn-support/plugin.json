@@ -1,0 +1,249 @@
+{
+  "id": "com.himind.exhibit-svn-support",
+  "name": "展项 SVN 诊断",
+  "author": "马宝全",
+  "categories": [
+    "software-engineering"
+  ],
+  "description": "核对展项工作副本、提交通知与接收群绑定，拟写有出处的答复，按需交给个人待办跟进。",
+  "release_notes": "0.1.0 从工作日志迁入展项 SVN 诊断、帮助和跟进草稿。仅工作台分发，由宿主统一接收和管理个人待办。",
+  "version": "0.1.0",
+  "entry": "bin/exhibit-svn-support.exe",
+  "runtime": "process-jsonrpc-stdio",
+  "storage": "managed-v1",
+  "platforms": [
+    "windows-x64"
+  ],
+  "min_agent_version": "0.3.95",
+  "governance": "optional",
+  "distribution_targets": [
+    "workbench"
+  ],
+  "capability_namespace": "exhibit-svn-support",
+  "capability_dependencies": [
+    "workspace.registry.project.list"
+  ],
+  "permissions": [
+    "filesystem.workspace.read"
+  ],
+  "capabilities": [
+    {
+      "id": "exhibit-svn-support.projects",
+      "description": "从 Agent 读取在用项目和登记目录的名称与编号。",
+      "availability": "local",
+      "risk_level": "read_only",
+      "timeout_seconds": 50,
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "exhibit-svn-support.inspect",
+      "description": "核对登记目录的 SVN 修订号，并区分本机、人工核查及缺失的通知与群绑定证据。",
+      "availability": "local",
+      "risk_level": "read_only",
+      "timeout_seconds": 50,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "diagnostic": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "workspace_id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "revision": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "exhibit": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "notification": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "not_found",
+                  "queued",
+                  "not_key",
+                  "policy_disabled",
+                  "not_configured",
+                  "failed",
+                  "delivered"
+                ]
+              },
+              "binding": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "enabled",
+                  "paused",
+                  "unbound"
+                ]
+              },
+              "target_group": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "feedback_id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "group"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagnostic"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "exhibit-svn-support.preview",
+      "description": "按展项 SVN 帮助及本次提供的项目流程生成带出处的审阅草稿。",
+      "availability": "local",
+      "risk_level": "read_only",
+      "timeout_seconds": 50,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "project_facts": {
+            "type": "string",
+            "maxLength": 3000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "exhibit-svn-support.follow-up",
+      "description": "重新核对诊断，生成交接记录及供人工确认的待办摘要。",
+      "availability": "local",
+      "risk_level": "read_only",
+      "timeout_seconds": 50,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "diagnostic": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "workspace_id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "revision": {
+                "type": "string",
+                "maxLength": 19
+              },
+              "exhibit": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "notification": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "not_found",
+                  "queued",
+                  "not_key",
+                  "policy_disabled",
+                  "not_configured",
+                  "failed",
+                  "delivered"
+                ]
+              },
+              "binding": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "enabled",
+                  "paused",
+                  "unbound"
+                ]
+              },
+              "target_group": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "feedback_id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "group"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "diagnostic"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "exhibit-svn-support.main",
+        "title": "展项 SVN 诊断",
+        "location": "plugin_navigation",
+        "presentation": {
+          "default": "embedded"
+        },
+        "entry": "ui/index.html",
+        "external_capabilities": [
+          "host.todo.ingest.v1"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "id": "exhibit-svn-support.projects",
+        "title": "选择展项所属项目"
+      },
+      {
+        "id": "exhibit-svn-support.inspect",
+        "title": "核对提交通知"
+      },
+      {
+        "id": "exhibit-svn-support.preview",
+        "title": "拟写 SVN 答复"
+      },
+      {
+        "id": "exhibit-svn-support.follow-up",
+        "title": "整理跟进材料"
+      }
+    ]
+  }
+}

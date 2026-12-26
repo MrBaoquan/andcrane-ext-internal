@@ -30,6 +30,11 @@
       "path": "plugins/exhibit-development-tools"
     },
     {
+      "type": "plugin",
+      "id": "com.himind.exhibit-svn-support",
+      "path": "plugins/exhibit-svn-support"
+    },
+    {
       "type": "skill",
       "id": "com.himind.skill.exhibit-development",
       "path": "skills/exhibit-development"

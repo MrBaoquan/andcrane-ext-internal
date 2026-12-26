@@ -1,0 +1,545 @@
+{
+  "schema": "himind.product-help.topics.v1",
+  "pack_version": "0.1.0-draft.1",
+  "generated_at": "2026-12-09",
+  "source_of_truth": "help-site/docs",
+  "status": "draft",
+  "compiled_by": "scripts/product-help/build_topics.py",
+  "coverage": {
+    "pages": 9,
+    "mapped_pages": 5,
+    "unmapped_pages": 4,
+    "reviewed_pages": 0,
+    "topics": 6,
+    "topics_referenced": 6,
+    "topics_unreferenced": 0,
+    "unmapped_page_paths": [
+      "help-site/docs/exhibit-svn/agent-svn-account.md",
+      "help-site/docs/exhibit-svn/index.md",
+      "help-site/docs/exhibit-svn/legacy-intake.md",
+      "help-site/docs/exhibit-svn/project-repository.md"
+    ],
+    "page_index": [
+      {
+        "path": "help-site/docs/exhibit-svn/agent-svn-account.md",
+        "title": "配置 SVN 账号",
+        "topic_ids": [],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/associate.md",
+        "title": "关联已有工程",
+        "topic_ids": [
+          "svn.exhibit.associate"
+        ],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/checkout.md",
+        "title": "检出到本机",
+        "topic_ids": [
+          "svn.exhibit.checkout"
+        ],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/daily.md",
+        "title": "日常更新与提交",
+        "topic_ids": [
+          "svn.daily.commit"
+        ],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/exhibit-repository.md",
+        "title": "创建展项仓库",
+        "topic_ids": [
+          "svn.exhibit.create"
+        ],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/index.md",
+        "title": "展项 SVN",
+        "topic_ids": [],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/legacy-intake.md",
+        "title": "从旧工程创建器迁移",
+        "topic_ids": [],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/project-repository.md",
+        "title": "创建项目仓库",
+        "topic_ids": [],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      },
+      {
+        "path": "help-site/docs/exhibit-svn/troubleshooting.md",
+        "title": "展项 SVN 常见问题",
+        "topic_ids": [
+          "svn.conflict",
+          "svn.credentials"
+        ],
+        "owner": "待指派（产品/支持）",
+        "reviewed_at": null
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "svn.exhibit.create",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "创建展项仓库",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "项目级 SVN 仓库显示已就绪",
+        "Agent 已就绪"
+      ],
+      "intents": [
+        {
+          "id": "create",
+          "canonical": "怎么创建展项仓库",
+          "examples": [
+            "展项仓库怎么建",
+            "创建展项仓库在哪里",
+            "项目仓库好了怎么建展项仓库"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "项目仓库显示「已就绪」后，进入项目详情 → 展项，在目标展项行点「创建展项仓库」，再按新建模板、从展项复制、关联本地工程或旧仓库链接选择方式。",
+        "steps": [
+          "打开项目详情，进入「展项」页签。",
+          "在目标展项行点击「创建展项仓库」。",
+          "按手上的工程选择：新建模板、从展项复制、关联本地工程、仅旧仓库链接。",
+          "填写对应信息后点「创建并检出」，再选择本机存放目录。"
+        ],
+        "limits": [
+          "项目仓库未就绪时不能创建展项仓库，先联系项目负责人。",
+          "每个展项使用独立目录，不要把多个展项放在同一文件夹。"
+        ]
+      },
+      "troubleshooting": [
+        {
+          "symptom": "创建展项仓库按钮不可用",
+          "cause": "项目级仓库尚未创建或未就绪",
+          "action": "到项目设置 → SVN 与代码仓库确认状态，必要时联系项目负责人"
+        }
+      ],
+      "references": [
+        {
+          "title": "创建展项仓库",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/exhibit-repository",
+          "doc_path": "help-site/docs/exhibit-svn/exhibit-repository.md"
+        },
+        {
+          "title": "展项 SVN",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/",
+          "doc_path": "help-site/docs/exhibit-svn/index.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/exhibit-repository.md"
+      ]
+    },
+    {
+      "id": "svn.exhibit.checkout",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "检出展项工程到本机",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "项目仓库与展项仓库均显示已就绪",
+        "Agent 已就绪",
+        "SVN 账号状态可用"
+      ],
+      "intents": [
+        {
+          "id": "checkout",
+          "canonical": "怎么把展项工程检出到本机",
+          "examples": [
+            "检出展项工程",
+            "云朵图标点了没反应",
+            "仓库好了怎么下载到电脑"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "确认两个仓库和 Agent 都已就绪、SVN 账号可用后，在展项行点云朵图标「检出展项工程」，选择空目录并开始检出。",
+        "steps": [
+          "打开项目详情 → 展项，找到目标展项。",
+          "点击云朵图标「检出展项工程」，会直接打开本机目录选择窗口。",
+          "选择空目录或为展项新建目录，核对后点「开始检出」。",
+          "完成后回到展项行，点启动图标打开工程。"
+        ],
+        "limits": [
+          "不要覆盖含本地修改的目录；需要保留现有文件时改用「关联/迁移已有工程目录」。",
+          "页面没有额外的检出下拉菜单，目录窗口没出现时先重连 Agent。"
+        ]
+      },
+      "troubleshooting": [],
+      "references": [
+        {
+          "title": "检出到本机",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/checkout",
+          "doc_path": "help-site/docs/exhibit-svn/checkout.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/checkout.md"
+      ]
+    },
+    {
+      "id": "svn.exhibit.associate",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "关联已有工程目录",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "Agent 已就绪",
+        "SVN 账号状态可用",
+        "本地修改已提交或备份"
+      ],
+      "intents": [
+        {
+          "id": "associate",
+          "canonical": "怎么把本机已有工程关联到展项",
+          "examples": [
+            "已有工程怎么关联",
+            "工程目录换了位置",
+            "关联/迁移已有工程目录在哪"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "仓库未创建时走「创建展项仓库 → 关联本地工程」；仓库已就绪时走「更多展项操作 → 关联/迁移已有工程目录」，预检后按结果选择关联、导入或迁移。",
+        "steps": [
+          "确认 Agent 已就绪、SVN 账号可用，并先提交或备份本地修改。",
+          "在关联窗口选择现有工程目录；Unity 选含 Assets、Packages、ProjectSettings 的目录，UE 选含 .uproject 的目录。",
+          "等待本地工程预检完成，核对目录与提示。",
+          "按预检结果选择关联并打开、导入并打开，或迁移并重建本地关联。"
+        ],
+        "limits": [
+          "目标仓库已有内容时，迁移可能替换仓库内容，必须先与负责人确认保留哪一份。",
+          "不能确认时取消操作，不要凭猜测选择迁移。"
+        ]
+      },
+      "troubleshooting": [],
+      "references": [
+        {
+          "title": "关联已有工程",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/associate",
+          "doc_path": "help-site/docs/exhibit-svn/associate.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/associate.md"
+      ]
+    },
+    {
+      "id": "svn.daily.commit",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "日常更新与提交",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "工程已检出或关联"
+      ],
+      "intents": [
+        {
+          "id": "commit",
+          "canonical": "日常怎么更新和提交展项代码",
+          "examples": [
+            "SVN 怎么提交",
+            "提交前要更新吗",
+            "TortoiseSVN 怎么用"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "开始工作前在工程文件夹右键执行 SVN Update；改完右键 SVN Commit，只勾选本次要提交的文件并写明修改内容。",
+        "steps": [
+          "在展项工程文件夹上右键，选择 SVN Update，等待完成。",
+          "保存本次修改。",
+          "右键选择 SVN Commit，检查文件列表，只勾选本次要提交的内容。",
+          "填写修改说明后提交；提示登录时使用公司 SVN 账号。"
+        ],
+        "limits": [
+          "提交前先更新，避免覆盖同事改动。"
+        ]
+      },
+      "troubleshooting": [],
+      "references": [
+        {
+          "title": "日常更新与提交",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/daily",
+          "doc_path": "help-site/docs/exhibit-svn/daily.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/daily.md"
+      ]
+    },
+    {
+      "id": "svn.conflict",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "看不到同事提交或发生冲突",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "工程已检出或关联"
+      ],
+      "intents": [
+        {
+          "id": "conflict",
+          "canonical": "SVN 冲突或看不到别人的提交怎么办",
+          "examples": [
+            "看不到同事提交",
+            "SVN 冲突怎么处理",
+            "更新后文件冲突"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "先在工程文件夹执行 SVN Update；出现冲突时保留本地文件、记录冲突项并联系文件负责人，不要强制覆盖。",
+        "steps": [
+          "在工程文件夹右键执行 SVN Update。",
+          "发生冲突时保留本地文件，记录冲突的文件和位置。",
+          "联系对应文件负责人确认保留版本。",
+          "处理完成后再提交，不要用强制覆盖跳过冲突。"
+        ],
+        "limits": [
+          "仍无法完成时，提供项目名、展项名、操作步骤、错误提示和 Agent 状态给负责人或管理员。"
+        ]
+      },
+      "troubleshooting": [],
+      "references": [
+        {
+          "title": "展项 SVN 常见问题",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/troubleshooting",
+          "doc_path": "help-site/docs/exhibit-svn/troubleshooting.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/troubleshooting.md"
+      ]
+    },
+    {
+      "id": "svn.credentials",
+      "product": "HiMind SVN",
+      "module": "exhibit-svn",
+      "title": "SVN 提示凭据或服务错误",
+      "status": "approved",
+      "version_range": {
+        "min": null,
+        "max": null,
+        "note": "按当前帮助文档适用，未标注版本"
+      },
+      "roles": [
+        "项目成员"
+      ],
+      "preconditions": [
+        "Agent 已安装"
+      ],
+      "intents": [
+        {
+          "id": "credentials",
+          "canonical": "SVN 账号或服务报错怎么排查",
+          "examples": [
+            "SVN 提示登录失败",
+            "SVN 账号不可用",
+            "SVN 服务连不上"
+          ]
+        }
+      ],
+      "answer": {
+        "short": "在 Agent 账号页点「测试」检查 SVN 账号；凭据无效就更新账号，服务不可达就先连公司网络或 VPN 再测试。",
+        "steps": [
+          "打开 Agent 账号页，点 SVN 账号旁的「测试」。",
+          "凭据无效时更新 SVN 账号。",
+          "服务不可达时先连接公司网络或 VPN，再点「测试」。",
+          "状态变为可用后重试检出或提交。"
+        ],
+        "limits": [
+          "不要在群里发送账号、密码或凭据截图。"
+        ]
+      },
+      "troubleshooting": [],
+      "references": [
+        {
+          "title": "展项 SVN 常见问题",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/troubleshooting",
+          "doc_path": "help-site/docs/exhibit-svn/troubleshooting.md"
+        },
+        {
+          "title": "配置 Agent 的 SVN 账号",
+          "url": "https://himind.andcrane.com/help/exhibit-svn/agent-svn-account",
+          "doc_path": "help-site/docs/exhibit-svn/agent-svn-account.md"
+        }
+      ],
+      "channel_policy": {
+        "allowed_channels": [
+          "personal",
+          "platform"
+        ],
+        "can_auto_send": false,
+        "allowed_scopes": [],
+        "requires_owner_confirm": true,
+        "citation_required": true
+      },
+      "ownership": {
+        "owner": "产品/支持组",
+        "reviewer": null,
+        "reviewed_at": "2026-12-10",
+        "review_due": null
+      },
+      "evidence": [],
+      "supersedes": [],
+      "doc_paths": [
+        "help-site/docs/exhibit-svn/troubleshooting.md"
+      ]
+    }
+  ]
+}

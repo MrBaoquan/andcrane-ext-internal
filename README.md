@@ -11,6 +11,7 @@
 | 展馆预约小程序上传 | workflow | `com.himind.workflow.wx-venue-upload` | 展馆预约小程序：选展馆与环境构建、冻结候选、上传微信体验版 |
 | UPM 包开发规范 | skill | `com.himind.skill.upm-package-development` | Unity UPM 包的结构、程序集、测试与内网发布规范；UNIHper 作为软依赖补充 |
 | 展项开发工具 | plugin | `com.himind.exhibit-development-tools` | 解析脚本、校验规格、检查 Unity/H5 与体验门禁、构建内容包并生成证据清单 |
+| [展项 SVN 诊断](plugins/exhibit-svn-support/README.md) | plugin | `com.himind.exhibit-svn-support` | 仅工作台分发。核对修订与通知，生成答复草稿和个人待办跟进材料 |
 | 展项开发助手 | skill | `com.himind.skill.exhibit-development` | 把脚本转成可追踪规格，并按 UNIHPer 约束完成开发与证据同步 |
 | 展项开发 | workflow | `com.himind.workflow.exhibit-development` | 脚本导入、规格确认、UNIHPer 开发、证据上传与人工验收 |
 | 展项 Web 开发助手 | skill | `com.himind.skill.exhibit-web-development` | MyriadBox H5、Provider、体验门禁、Candidate 与证据规则 |

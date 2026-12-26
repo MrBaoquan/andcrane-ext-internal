@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>展项 SVN 诊断</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 36 36" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M10 10v16m0-7h10a6 6 0 0 0 6-6v-3"/>
+        <circle cx="10" cy="7" r="3"/><circle cx="10" cy="29" r="3"/><circle cx="26" cy="7" r="3"/>
+      </svg>
+      <div><h1>展项 SVN 诊断</h1><p>核对提交、通知和接收群，整理下一步跟进材料。</p></div>
+    </header>
+    <div class="layout">
+      <section aria-labelledby="case-title">
+        <div class="line"><h2 id="case-title">提交通知</h2><button id="reload" type="button">刷新项目</button></div>
+        <p role="status" id="registry"></p>
+        <form id="incident">
+          <fieldset id="fields">
+            <label>登记项目<select name="project_id" id="project"><option value="">暂不选择</option></select></label>
+            <label>本机登记目录<select name="workspace_id" id="workspace" disabled><option value="">不读取工作副本</option></select></label>
+            <label>展项<input name="exhibit" maxlength="120" placeholder="展项名称"></label>
+            <label>报障修订号<input name="revision" maxlength="19" placeholder="如 r297"></label>
+            <label>通知记录<select name="notification">
+              <option value="unknown">尚未核查</option><option value="not_found">未找到提交事件</option>
+              <option value="queued">已排队</option><option value="not_key">非关键提交</option>
+              <option value="policy_disabled">已关闭通知</option><option value="not_configured">未配置接收目标</option>
+              <option value="failed">投递失败</option><option value="delivered">已有投递回执</option>
+            </select></label>
+            <label>接收群绑定<select id="binding" name="binding">
+              <option value="unknown">尚未核查</option><option value="enabled">已启用</option>
+              <option value="paused">已暂停</option><option value="unbound">未绑定</option>
+            </select></label>
+            <label id="target" hidden>接收群名称<input name="target_group" maxlength="120" disabled></label>
+            <label class="wide">群消息引用（可选）<input name="feedback_id" maxlength="256" placeholder="唯一群消息标识，请勿填写正文或私信"></label>
+          </fieldset>
+          <p>仅在选定目录后读取本机 SVN 信息。通知和绑定状态请按工作台实际记录填写。</p>
+          <div class="actions">
+            <button type="submit" id="inspect" class="primary">核对证据</button>
+            <button type="button" id="prepare">预览跟进</button>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">核对结果</h2>
+        <p role="status" id="status">核对后将分别列出修订、通知、接收群的依据和下一步建议。</p>
+        <ol id="checks"></ol>
+        <div id="handoff" hidden>
+          <pre id="draft"></pre>
+          <h3>个人待办 · 人工跟进</h3>
+          <p id="summary"></p>
+          <p>仅投递以上摘要、项目和来源标识。诊断记录保留在当前页。</p>
+          <button id="ingest" class="primary" type="button">确认投递到个人待办</button>
+        </div>
+        <p role="status" id="receipt"></p>
+      </section>
+    </div>
+    <section aria-labelledby="help-title">
+      <h2 id="help-title">拟写答复</h2>
+      <p>根据内置帮助和你提供的项目流程整理草稿，供人工审阅。不会发送消息。</p>
+      <form id="question">
+        <fieldset>
+          <label>问题<textarea required maxlength="1500" name="text" placeholder="如 SVN 冲突怎么处理"></textarea></label>
+          <label>已确认的项目流程（可选）<textarea maxlength="3000" name="project_facts" placeholder="只填写已核实的事项"></textarea></label>
+        </fieldset>
+        <button type="submit">生成草稿</button>
+      </form>
+      <div id="reply" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
